@@ -92,9 +92,9 @@ button {
   cursor: pointer;
 }
 
-/* Seamless Multiply Blend for Dark-Ink-on-Ivory Art & Original #KaShi Emblem */
+/* Seamless Multiply Blend (transparent PNGs need no box) */
 .blend-marble {
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 
 /* Scroll Progress — Subtle Engraved Sindoor & Brass Hairline */
@@ -330,8 +330,8 @@ html[lang="hi"] .section-heading {
 }
 
 .section-divider__panchshul {
-  width: 34px;
-  height: 38px;
+  width: 40px;
+  height: 44px;
   opacity: 0.82;
 }
 
@@ -519,8 +519,8 @@ html[lang="hi"] .section-heading {
 }
 
 .door-panchshul-top {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 56px;
   object-fit: contain;
   margin: 0 auto 0.35rem;
 }
@@ -923,6 +923,8 @@ html[lang="hi"] .section-heading {
     bottom: 0;
     transform: translate(-50%, 0);
     opacity: 0.86;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
   }
   .hero__vignette {
     background:
@@ -957,6 +959,9 @@ html[lang="hi"] .section-heading {
   align-items: center;
   justify-content: center;
   margin: 0.65rem auto 0.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 246, 240, 0.94) 0%, rgba(250, 246, 240, 0.72) 56%, rgba(250, 246, 240, 0) 76%);
+  padding: 6px;
 }
 
 .hero__logo {
@@ -1043,6 +1048,10 @@ html[lang="hi"] .hero-couple-amp {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
 }
 
 .section {
