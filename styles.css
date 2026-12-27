@@ -1,56 +1,42 @@
 /* =====================================================================
-   #KaShi — Deoghar Baidyanath Dham Dark Luxury Edition
-   Palette: Deep Obsidian · Antique Gold Leaf · Sacred Sindoor Crimson · Vibhuti Ivory
-   Typography: Imperial Script & Pinyon Script (EN Brush) · Amita & Tillana (HI Brush)
+   #KaShi — Deoghar Baidyanath Dham · Carved Makrana Marble Edition
+   Palette: Light Makrana Marble · Engraved Taupe Relief · Charcoal Bronze · Muted Brass · Sindoor Accent
+   Typography: Cinzel & Cormorant Garamond (EN) · Tiro Devanagari Hindi & Noto Sans Devanagari (HI)
 ===================================================================== */
 
 :root {
-  /* Obsidian & Basalt Temple Stone Grounds */
-  --obsidian: #070508;
-  --obsidian-deep: #0B080C;
-  --basalt: #120E13;
-  --basalt-soft: #1A141A;
-  --surface-glass: rgba(16, 12, 16, 0.72);
-  --surface-card: rgba(18, 14, 18, 0.86);
+  /* Light Makrana Marble Surfaces */
+  --marble-base: #F8F4EE;
+  --marble-light: #FCF9F4;
+  --marble-soft: #F2ECE2;
+  --marble-recess: #EBE3D7;
+  --marble-shadow: rgba(112, 96, 78, 0.24);
+  --marble-shadow-soft: rgba(112, 96, 78, 0.14);
+  --marble-highlight: rgba(255, 255, 255, 0.94);
 
-  /* Burnished Antique Gold Leaf */
-  --gold-bright: #F7E5AE;
-  --gold-champagne: #EAD08E;
-  --gold: #D2A24C;
-  --gold-antique: #B28231;
-  --gold-deep: #7A541A;
-  --gold-hairline: rgba(210, 162, 76, 0.28);
-  --gold-border: rgba(210, 162, 76, 0.45);
-  --gold-glow: rgba(210, 162, 76, 0.16);
+  /* Carved Ink Hierarchy (High Readability on Light Stone) */
+  --ink: #2B241E;
+  --ink-warm: #463B32;
+  --ink-body: #5B4F44;
+  --ink-muted: #7C7064;
 
-  /* Sacred Sindoor & Gathbandhan Crimson */
-  --sindoor: #B8262C;
-  --sindoor-bright: #D43B41;
-  --sindoor-deep: #6C1317;
-  --sindoor-glow: rgba(184, 38, 44, 0.22);
+  /* Restrained Temple Brass & Sacred Sindoor */
+  --brass: #9B7838;
+  --brass-deep: #7B5D25;
+  --brass-soft: #C8AE76;
+  --brass-hairline: rgba(155, 120, 56, 0.32);
+  --sindoor: #A3262B;
+  --sindoor-soft: rgba(163, 38, 43, 0.12);
 
-  /* Vibhuti Ivory & Sandstone Ink */
-  --ivory: #F6EFE2;
-  --ivory-soft: #E5D7C1;
-  --sandstone: #C4B299;
-  --sandstone-muted: #988772;
-
-  /* Typography Families */
-  --font-brush-en: "Imperial Script", "Pinyon Script", cursive;
-  --font-brush-en-alt: "Pinyon Script", "Imperial Script", cursive;
-  --font-brush-hi: "Amita", "Tillana", "Gotu", serif;
-  --font-brush-hi-bold: "Tillana", "Amita", "Yatra One", serif;
-  --font-engraved: "Cinzel", Georgia, serif;
+  /* Clean, Dignified, Unbroken Typography (Zero Cursive) */
+  --font-display: "Cinzel", Georgia, serif;
   --font-editorial: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif;
   --font-sans: "Montserrat", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-hindi: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-hindi-sans: "Noto Sans Devanagari", system-ui, sans-serif;
 
-  /* Rhythm & Radii */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
   --max-width: 1120px;
-  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after {
@@ -59,8 +45,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--obsidian);
-  color: var(--ivory);
+  background-color: var(--marble-base);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,16 +55,17 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background-color: var(--obsidian);
+  background-color: var(--marble-base);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(122, 24, 28, 0.16) 0%, transparent 62%),
-    radial-gradient(ellipse 65% 45% at 15% 45%, rgba(178, 130, 49, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 45% at 85% 75%, rgba(184, 38, 44, 0.09) 0%, transparent 62%),
-    linear-gradient(180deg, #070508 0%, #0C090D 38%, #090609 72%, #060406 100%);
+    linear-gradient(180deg, rgba(252, 249, 244, 0.65) 0%, rgba(248, 244, 238, 0.48) 50%, rgba(242, 236, 226, 0.68) 100%),
+    url("assets/makrana-marble.jpg");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
   font-family: var(--font-sans);
-  color: var(--ivory);
+  color: var(--ink);
   overflow-x: hidden;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 body.gate-open {
@@ -86,8 +73,8 @@ body.gate-open {
 }
 
 ::selection {
-  background: rgba(184, 38, 44, 0.48);
-  color: var(--gold-bright);
+  background: rgba(163, 38, 43, 0.18);
+  color: var(--ink);
 }
 
 img {
@@ -105,27 +92,12 @@ button {
   cursor: pointer;
 }
 
-/* =====================================================================
-   GRAIN TEXTURE, STARDUST CANVAS & SCROLL PROGRESS GATHBANDHAN THREAD
-===================================================================== */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+/* Seamless Multiply Blend for Dark-Ink-on-Ivory Art & Original #KaShi Emblem */
+.blend-marble {
+  mix-blend-mode: multiply;
 }
 
-#stardustCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
+/* Scroll Progress — Subtle Engraved Sindoor & Brass Hairline */
 .gathbandhan-progress {
   position: fixed;
   top: 0;
@@ -133,100 +105,159 @@ button {
   right: 0;
   height: 2.5px;
   z-index: 120;
-  background: rgba(210, 162, 76, 0.12);
+  background: rgba(155, 120, 56, 0.12);
   pointer-events: none;
 }
 
 .gathbandhan-progress__bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--sindoor-deep) 0%, var(--sindoor-bright) 38%, var(--gold) 78%, var(--gold-bright) 100%);
-  box-shadow: 0 0 12px rgba(212, 59, 65, 0.55);
+  background: linear-gradient(90deg, var(--brass) 0%, var(--sindoor) 55%, var(--brass-deep) 100%);
   transition: width 0.1s linear;
 }
 
 /* =====================================================================
-   TYPOGRAPHY SYSTEM — LONG BRUSH SCRIPT IN ENGLISH & HINDI
+   ENGRAVED MARBLE RELIEF SURFACE & CHISELED BORDER SYSTEM
 ===================================================================== */
-.font-brush {
-  font-family: var(--font-brush-en);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  line-height: 1.08;
+.marble-slab {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(252, 249, 244, 0.88) 0%, rgba(244, 239, 230, 0.84) 100%),
+    url("assets/makrana-marble.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+  border: 1px solid rgba(176, 160, 140, 0.45);
+  box-shadow:
+    inset 0 1px 0 var(--marble-highlight),
+    inset 0 -1px 0 rgba(126, 110, 92, 0.18),
+    0 20px 54px rgba(82, 68, 52, 0.08),
+    0 4px 12px rgba(82, 68, 52, 0.05);
 }
 
-.font-brush-alt {
-  font-family: var(--font-brush-en-alt);
-  font-weight: 400;
-  line-height: 1.1;
+/* Inset Debossed / Engraved Double Groove inside Marble */
+.marble-slab::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(132, 114, 94, 0.34);
+  box-shadow:
+    inset 1px 1px 0 rgba(112, 96, 78, 0.18),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.92),
+    1px 1px 0 rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+  border-radius: 2px;
 }
 
-.font-engraved {
-  font-family: var(--font-engraved);
-  letter-spacing: 0.14em;
+.marble-slab::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(155, 120, 56, 0.24);
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+/* Carved Corner Diamonds */
+.carved-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.carved-corner::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 3px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(132, 114, 94, 0.45);
+  background: var(--marble-light);
+  box-shadow: inset 1px 1px 0 rgba(112, 96, 78, 0.22), 1px 1px 0 #fff;
+}
+
+.carved-corner--tl { top: 4px; left: 4px; }
+.carved-corner--tr { top: 4px; right: 4px; }
+.carved-corner--bl { bottom: 4px; left: 4px; }
+.carved-corner--br { bottom: 4px; right: 4px; }
+
+/* Debossed Inset Plaque (Used for Countdown Tiles & Inner Highlights) */
+.marble-inset {
+  background: linear-gradient(160deg, #EEE7DC 0%, #F7F2EA 100%);
+  border: 1px solid rgba(146, 128, 106, 0.34);
+  box-shadow:
+    inset 2px 2px 6px rgba(112, 96, 78, 0.14),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* =====================================================================
+   TYPOGRAPHY SYSTEM — SIMPLE, DIGNIFIED, UNBROKEN (EN & HI)
+===================================================================== */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 .font-editorial {
   font-family: var(--font-editorial);
 }
 
-.hindi-brush {
-  font-family: var(--font-brush-hi) !important;
+.hindi-title {
+  font-family: var(--font-hindi) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  word-spacing: 0.05em;
-  line-height: 1.48 !important;
-  padding-top: 0.08em;
-  padding-bottom: 0.06em;
+  font-weight: 400;
+  line-height: 1.45 !important;
 }
 
-.hindi-brush-bold {
-  font-family: var(--font-brush-hi-bold) !important;
+.hindi-sans {
+  font-family: var(--font-hindi-sans) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  word-spacing: 0.04em;
-  line-height: 1.42 !important;
-}
-
-.hindi-serif {
-  font-family: "Tiro Devanagari Hindi", "Gotu", Georgia, serif !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  line-height: 1.65 !important;
-}
-
-/* When Hindi mode is active, switch brush headings cleanly to Amita/Tillana */
-html[lang="hi"] .font-brush,
-html[lang="hi"] .font-brush-alt {
-  font-family: var(--font-brush-hi) !important;
-  font-weight: 700;
-  letter-spacing: 0 !important;
-  line-height: 1.48 !important;
-  text-transform: none !important;
-}
-
-html[lang="hi"] .font-engraved,
-html[lang="hi"] .eyebrow,
-html[lang="hi"] nav a,
-html[lang="hi"] .btn-primary,
-html[lang="hi"] .btn-secondary,
-html[lang="hi"] .form-label {
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  font-family: "Noto Sans Devanagari", "Gotu", sans-serif !important;
-}
-
-html[lang="hi"] .font-editorial {
-  font-family: "Tiro Devanagari Hindi", "Cormorant Garamond", Georgia, serif;
-  line-height: 1.7;
 }
 
 html[lang="hi"] body {
-  font-family: "Noto Sans Devanagari", "Montserrat", sans-serif;
-  word-spacing: 0.02em;
+  font-family: var(--font-hindi-sans), var(--font-sans);
 }
 
-/* Smooth cross-fade when switching EN <-> हिं */
+html[lang="hi"] .font-display,
+html[lang="hi"] .eyebrow,
+html[lang="hi"] .section-heading,
+html[lang="hi"] .hero-couple-name,
+html[lang="hi"] .couple-name,
+html[lang="hi"] .venue-title,
+html[lang="hi"] .host-card__name,
+html[lang="hi"] .nav-links a,
+html[lang="hi"] .btn-primary,
+html[lang="hi"] .btn-secondary,
+html[lang="hi"] .form-label,
+html[lang="hi"] .event-badge,
+html[lang="hi"] .event-date,
+html[lang="hi"] .cd-label {
+  font-family: var(--font-hindi) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html[lang="hi"] .nav-links a,
+html[lang="hi"] .btn-primary,
+html[lang="hi"] .btn-secondary,
+html[lang="hi"] .form-label,
+html[lang="hi"] .cd-label {
+  font-family: var(--font-hindi-sans) !important;
+}
+
+html[lang="hi"] .font-editorial {
+  font-family: var(--font-hindi) !important;
+  font-style: normal !important;
+  line-height: 1.75;
+}
+
 header, main, footer {
   transition: opacity 0.2s ease;
 }
@@ -236,150 +267,100 @@ html.lang-switching footer {
   opacity: 0.65;
 }
 
-.text-gold {
-  color: var(--gold-champagne);
-}
-.text-gold-bright {
-  color: var(--gold-bright);
-}
-.text-sindoor {
-  color: #E36166;
-}
-.text-ivory {
-  color: var(--ivory);
-}
-.text-muted {
-  color: var(--sandstone);
-}
+.text-brass { color: var(--brass-deep); }
+.text-sindoor { color: var(--sindoor); }
 
 .eyebrow {
-  font-family: var(--font-engraved);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
   margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
 }
 
 .section-heading {
-  font-family: var(--font-brush-en);
-  font-size: clamp(3rem, 6.2vw, 4.8rem);
-  font-weight: 400;
-  color: var(--gold-bright);
-  margin: 0.18rem 0 0;
-  line-height: 1.08;
-  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.24;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 html[lang="hi"] .section-heading {
-  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-  line-height: 1.5;
-  padding-top: 0.1em;
+  font-size: clamp(1.75rem, 3.5vw, 2.45rem);
+  line-height: 1.48;
 }
 
 .section-subtitle {
+  margin: 0.65rem auto 0;
+  max-width: 620px;
   font-family: var(--font-editorial);
   font-style: italic;
   font-size: clamp(1.08rem, 2vw, 1.28rem);
-  color: var(--ivory-soft);
-  max-width: 640px;
-  margin: 0.6rem auto 0;
+  color: var(--ink-body);
   line-height: 1.65;
 }
 
 .section-header {
   text-align: center;
-  margin-bottom: 3.2rem;
-  position: relative;
+  margin-bottom: 2.8rem;
 }
 
-/* Ornamental Gold + Sindoor Brush Divider */
-.brush-divider {
+/* Engraved Marble Section Divider with Authentic Panchshul Silhouette */
+.section-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  margin: 1.25rem auto;
-  max-width: 340px;
+  gap: 1.2rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
 }
 
-.brush-divider::before,
-.brush-divider::after {
-  content: "";
+.section-divider__line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(210, 162, 76, 0.65) 100%);
+  background: linear-gradient(90deg, transparent, rgba(132, 114, 94, 0.45), transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.brush-divider::after {
-  background: linear-gradient(90deg, rgba(210, 162, 76, 0.65) 0%, transparent 100%);
-}
-
-.brush-divider__emblem {
-  width: 24px;
-  height: 24px;
-  color: var(--gold);
-  flex-shrink: 0;
-}
-
-/* Subtle Temple Crest Flourish */
-.section-spacer {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+.section-divider__panchshul {
+  width: 34px;
+  height: 38px;
   opacity: 0.82;
 }
 
-.section-spacer__line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(210, 162, 76, 0.4), transparent);
-}
-
-.section-spacer__panchshul {
-  width: 36px;
-  height: 36px;
-  color: var(--gold);
-  filter: drop-shadow(0 0 8px rgba(210, 162, 76, 0.25));
-}
-
 /* =====================================================================
-   SHARED BUTTON SYSTEM
+   BUTTONS & LANGUAGE TOGGLE
 ===================================================================== */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.9rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(247, 229, 174, 0.75);
-  background: linear-gradient(135deg, #F5E0A1 0%, #CFA047 52%, #9C7024 100%);
-  color: #1A1008;
+  gap: 0.55rem;
+  padding: 0.86rem 1.9rem;
+  border-radius: 3px;
+  border: 1px solid #2A221B;
+  background: #2B241E;
+  color: #FAF6F0;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(210, 162, 76, 0.18), inset 0 1px 0 rgba(255, 250, 230, 0.75);
-  transition: transform 0.25s var(--ease-royal), box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 8px 20px rgba(43, 36, 30, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.24s var(--ease-calm), background-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .btn-primary:hover {
+  background: #40342A;
   transform: translateY(-2px);
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 32px rgba(210, 162, 76, 0.34);
-  filter: brightness(1.06);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
+  box-shadow: 0 12px 26px rgba(43, 36, 30, 0.22);
 }
 
 .btn-primary:disabled {
@@ -392,98 +373,93 @@ html[lang="hi"] .section-heading {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.82rem 1.7rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--gold-border);
-  background: rgba(18, 13, 18, 0.72);
-  color: var(--gold-champagne);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  backdrop-filter: blur(8px);
-  transition: transform 0.25s var(--ease-royal), background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  background: rgba(184, 38, 44, 0.22);
-  border-color: rgba(247, 229, 174, 0.65);
-  color: var(--gold-bright);
-}
-
-.btn-crimson {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.82rem 1.6rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(235, 118, 120, 0.45);
-  background: linear-gradient(135deg, #9F1E24 0%, #6D1317 100%);
-  color: var(--ivory);
+  gap: 0.5rem;
+  padding: 0.82rem 1.65rem;
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.48);
+  background: rgba(252, 249, 244, 0.85);
+  color: var(--ink-warm);
   font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 18px rgba(184, 38, 44, 0.2);
-  transition: transform 0.25s var(--ease-royal), filter 0.25s ease;
+  box-shadow: inset 0 1px 0 #fff;
+  transition: transform 0.24s var(--ease-calm), border-color 0.24s ease, background-color 0.24s ease;
 }
 
-.btn-crimson:hover {
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background: #FFFFFF;
+  color: var(--ink);
   transform: translateY(-2px);
-  filter: brightness(1.12);
+}
+
+.btn-sindoor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.5rem;
+  border-radius: 3px;
+  border: 1px solid #8A1E22;
+  background: var(--sindoor);
+  color: #FCF9F4;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 0.24s var(--ease-calm), filter 0.24s ease;
+}
+
+.btn-sindoor:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .btn-sm {
-  padding: 0.55rem 1.05rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
+  padding: 0.52rem 1rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
 }
 
-/* =====================================================================
-   LANGUAGE SWITCHER PILL
-===================================================================== */
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  padding: 3px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(210, 162, 76, 0.42);
-  background: rgba(12, 9, 13, 0.82);
-  backdrop-filter: blur(8px);
+  padding: 2px;
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.4);
+  background: rgba(242, 236, 226, 0.85);
+  box-shadow: inset 1px 1px 3px rgba(112, 96, 78, 0.1);
 }
 
 .lang-btn {
   border: none;
   background: transparent;
-  color: var(--sandstone);
-  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 0.36rem 0.78rem;
-  border-radius: var(--radius-pill);
-  transition: all 0.24s var(--ease-royal);
+  letter-spacing: 0.1em;
+  padding: 0.34rem 0.72rem;
+  border-radius: 2px;
+  transition: all 0.22s var(--ease-calm);
   white-space: nowrap;
 }
 
 .lang-btn.is-active {
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
-  color: #191008;
-  box-shadow: 0 2px 10px rgba(210, 162, 76, 0.32);
+  background: var(--ink);
+  color: #FAF6F0;
 }
 
 .lang-btn[data-lang-btn="hi"] {
-  font-family: "Noto Sans Devanagari", sans-serif;
+  font-family: var(--font-hindi-sans);
   letter-spacing: 0;
   font-size: 0.75rem;
 }
 
 /* =====================================================================
-   1. INTERACTIVE 3D SANCTUARY ENTRANCE GATE (DEOGHAR MANDIR VEIL)
+   1. 3D CARVED MAKRANA MARBLE ENTRANCE DOORS
 ===================================================================== */
 .door-overlay {
   position: fixed;
@@ -493,10 +469,14 @@ html[lang="hi"] .section-heading {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background:
-    radial-gradient(ellipse 90% 80% at 50% 45%, #1A1013 0%, #090609 64%, #030203 100%);
+  background-color: #EDE7DD;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(252, 249, 244, 0.82) 0%, rgba(226, 217, 203, 0.88) 100%),
+    url("assets/makrana-marble.jpg");
+  background-size: cover;
+  background-position: center;
   overflow: hidden;
-  transition: opacity 0.9s var(--ease-royal), visibility 0.9s ease;
+  transition: opacity 0.85s var(--ease-calm), visibility 0.85s ease;
 }
 
 .door-overlay.is-hidden {
@@ -505,81 +485,74 @@ html[lang="hi"] .section-heading {
   pointer-events: none;
 }
 
-.door-backdrop-art {
-  position: absolute;
-  inset: 0;
-  background-image: url("assets/deoghar-temples.jpg");
-  background-size: cover;
-  background-position: center 45%;
-  opacity: 0.22;
-  filter: blur(2px) saturate(1.1);
-  transform: scale(1.06);
-  pointer-events: none;
-}
-
 .door-stage {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
   cursor: pointer;
   user-select: none;
-  border-radius: 26px;
   padding: 10px;
-  background:
-    linear-gradient(155deg, rgba(247, 229, 174, 0.38) 0%, rgba(122, 84, 26, 0.28) 45%, rgba(184, 38, 44, 0.32) 100%);
+  border-radius: 6px;
+  background: linear-gradient(155deg, #FFFFFF 0%, #DFD6C7 100%);
+  border: 1px solid rgba(132, 114, 94, 0.42);
   box-shadow:
-    0 34px 90px rgba(0, 0, 0, 0.85),
-    0 0 60px rgba(184, 38, 44, 0.14);
+    0 28px 70px rgba(72, 58, 44, 0.18),
+    0 6px 18px rgba(72, 58, 44, 0.1);
 }
 
 .door-shell {
   position: relative;
-  border-radius: 19px;
   overflow: hidden;
-  background: #0A070B;
-  border: 1px solid rgba(210, 162, 76, 0.4);
+  background: #F8F4EE;
+  border: 1px solid rgba(132, 114, 94, 0.36);
   display: flex;
   flex-direction: column;
 }
 
 .door-crown {
-  position: relative;
-  padding: 1.15rem 1.25rem 0.65rem;
+  padding: 1.25rem 1.25rem 0.9rem;
   text-align: center;
-  background: linear-gradient(180deg, rgba(26, 15, 19, 0.96) 0%, rgba(10, 7, 11, 0.96) 100%);
-  border-bottom: 1px solid rgba(210, 162, 76, 0.22);
+  background: linear-gradient(180deg, #FCF9F4 0%, #F2ECE2 100%);
+  border-bottom: 1px solid rgba(132, 114, 94, 0.28);
+  box-shadow: 0 1px 0 #fff;
+}
+
+.door-panchshul-top {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin: 0 auto 0.35rem;
 }
 
 .door-mantra {
   margin: 0;
-  color: var(--gold-champagne);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  color: var(--ink);
 }
 
 .door-submantra {
-  margin: 0.12rem 0 0;
-  font-family: var(--font-engraved);
+  margin: 0.15rem 0 0;
   font-size: 0.62rem;
-  letter-spacing: 0.28em;
+  font-weight: 600;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--sandstone);
+  color: var(--brass-deep);
 }
 
-/* 3D Double Obsidian Temple Doors */
 .door-perspective {
   perspective: 1700px;
   position: relative;
   width: 100%;
-  height: 330px;
+  height: 300px;
   display: flex;
   overflow: hidden;
-  background: radial-gradient(circle at center, #1F1114 0%, #090609 78%);
+  background: #F6F2EB;
 }
 
 @media (max-width: 480px) {
   .door-perspective {
-    height: 285px;
+    height: 265px;
   }
 }
 
@@ -593,25 +566,18 @@ html[lang="hi"] .section-heading {
   text-align: center;
   padding: 1.5rem;
   background-image:
-    linear-gradient(180deg, rgba(7, 5, 8, 0.45), rgba(7, 5, 8, 0.72)),
-    url("assets/deoghar-temples.jpg");
+    linear-gradient(180deg, rgba(248, 244, 238, 0.45), rgba(248, 244, 238, 0.72)),
+    url("assets/deoghar-temples-marble.jpg");
   background-size: cover;
   background-position: center;
 }
 
 .door-peek__title {
-  font-size: 2.9rem;
-  color: var(--gold-bright);
-  margin: 0.15rem 0;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
-}
-
-.door-peek__tag {
-  font-family: var(--font-engraved);
-  font-size: 0.66rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold);
+  margin: 0.2rem 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.12em;
+  color: var(--ink);
 }
 
 .door-leaf {
@@ -619,176 +585,135 @@ html[lang="hi"] .section-heading {
   z-index: 5;
   width: 50%;
   height: 100%;
+  padding: 16px;
   background:
-    linear-gradient(180deg, #191216 0%, #0D090D 50%, #150E12 100%);
-  transition: transform 1.25s var(--ease-royal);
+    linear-gradient(180deg, rgba(252, 249, 244, 0.94) 0%, rgba(238, 232, 222, 0.96) 100%),
+    url("assets/makrana-marble.jpg");
+  background-size: cover;
+  transition: transform 1.2s var(--ease-calm);
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px;
 }
 
 .door-leaf--left {
   transform-origin: left center;
-  border-right: 1px solid rgba(210, 162, 76, 0.55);
-  box-shadow: inset -14px 0 32px rgba(0, 0, 0, 0.7);
+  border-right: 1px solid rgba(132, 114, 94, 0.45);
+  box-shadow: inset -12px 0 24px rgba(112, 96, 78, 0.08);
 }
 
 .door-leaf--right {
   transform-origin: right center;
-  border-left: 1px solid rgba(210, 162, 76, 0.55);
-  box-shadow: inset 14px 0 32px rgba(0, 0, 0, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 12px 0 24px rgba(112, 96, 78, 0.08);
 }
 
-.door-leaf__panel {
+/* Engraved Rectangular Panel inside each Marble Door Leaf */
+.door-leaf__engraved {
   flex: 1;
-  border: 1px solid rgba(210, 162, 76, 0.28);
-  border-radius: 6px;
-  position: relative;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(184, 38, 44, 0.08) 0%, transparent 70%);
+  border: 1px solid rgba(132, 114, 94, 0.38);
+  box-shadow:
+    inset 2px 2px 5px rgba(112, 96, 78, 0.12),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.95),
+    1px 1px 0 #fff;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
-.door-leaf__panel + .door-leaf__panel {
-  margin-top: 10px;
-}
-
-.door-leaf__temple-svg {
-  width: 78%;
-  max-width: 112px;
-  height: auto;
-  opacity: 0.78;
-  filter: drop-shadow(0 0 12px rgba(210, 162, 76, 0.2));
-}
-
-.door-leaf__label {
-  font-family: "Amita", serif;
-  font-size: 0.92rem;
-  color: rgba(234, 208, 142, 0.85);
-  margin-top: 4px;
-}
-
-/* Flowing Crimson Gathbandhan Silk Arc across both doors */
-.door-gathbandhan {
+.door-leaf__engraved::before {
+  content: "";
   position: absolute;
-  top: 22%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 82%;
-  height: 90px;
-  z-index: 8;
+  inset: 8px;
+  border: 1px solid rgba(155, 120, 56, 0.24);
   pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-.gathbandhan-draw {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: drawSilk 2.6s var(--ease-royal) 0.25s forwards;
-}
-
-@keyframes drawSilk {
-  to { stroke-dashoffset: 0; }
 }
 
 .door-medallion {
   position: absolute;
   left: 50%;
-  top: 56%;
+  top: 50%;
   transform: translate(-50%, -50%);
   z-index: 12;
   width: 158px;
   height: 158px;
   border-radius: 50%;
-  background: radial-gradient(circle, #181014 0%, #090609 78%);
-  border: 1.5px solid rgba(247, 229, 174, 0.78);
+  background: #FCF9F4;
+  border: 1px solid rgba(132, 114, 94, 0.5);
   box-shadow:
-    0 0 0 6px rgba(10, 7, 11, 0.9),
-    0 0 0 7px rgba(210, 162, 76, 0.4),
-    0 18px 46px rgba(0, 0, 0, 0.92),
-    0 0 36px rgba(184, 38, 44, 0.25);
+    0 0 0 6px #F2ECE2,
+    0 0 0 7px rgba(155, 120, 56, 0.34),
+    0 14px 36px rgba(72, 58, 44, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 12px;
-  transition: opacity 0.45s ease, transform 0.55s var(--ease-royal);
+  padding: 14px;
   pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s var(--ease-calm);
 }
 
 .door-medallion img {
   width: 108px;
   height: 108px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 10px rgba(210, 162, 76, 0.25));
 }
 
 .door-medallion__date {
   margin-top: 2px;
-  font-family: var(--font-engraved);
-  font-size: 0.56rem;
-  letter-spacing: 0.16em;
-  color: var(--gold-champagne);
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  color: var(--brass-deep);
 }
 
-.door-stage.doors-open .door-leaf--left {
-  transform: rotateY(-122deg);
-}
-.door-stage.doors-open .door-leaf--right {
-  transform: rotateY(122deg);
-}
-.door-stage.doors-open .door-medallion,
-.door-stage.doors-open .door-gathbandhan {
+.door-stage.doors-open .door-leaf--left { transform: rotateY(-120deg); }
+.door-stage.doors-open .door-leaf--right { transform: rotateY(120deg); }
+.door-stage.doors-open .door-medallion {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.76);
-}
-.door-stage.doors-open .door-gathbandhan {
-  transform: translateX(-50%) scale(0.88);
+  transform: translate(-50%, -50%) scale(0.78);
 }
 
 .door-footer {
-  padding: 1.15rem 1.25rem 1.25rem;
+  padding: 1.25rem;
   text-align: center;
-  background: linear-gradient(180deg, rgba(12, 8, 12, 0.98) 0%, rgba(20, 12, 15, 0.98) 100%);
-  border-top: 1px solid rgba(210, 162, 76, 0.24);
+  background: linear-gradient(180deg, #F3EDE3 0%, #FCF9F4 100%);
+  border-top: 1px solid rgba(132, 114, 94, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.72rem;
 }
 
 .door-subtitle {
   margin: 0;
   font-family: var(--font-editorial);
   font-style: italic;
-  font-size: 1.02rem;
-  color: var(--ivory-soft);
+  font-size: 1rem;
+  color: var(--ink-body);
 }
 
 /* =====================================================================
-   2. STICKY OBSIDIAN GLASS NAVBAR
+   2. STICKY HONED MARBLE NAVBAR
 ===================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(8, 6, 9, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(210, 162, 76, 0.2);
+  background: rgba(250, 246, 240, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(132, 114, 94, 0.26);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 18px rgba(72, 58, 44, 0.04);
 }
 
 .nav-container {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 1.25rem;
-  height: 70px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -803,16 +728,15 @@ html[lang="hi"] .section-heading {
 }
 
 .nav-brand__ring {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid rgba(210, 162, 76, 0.55);
-  background: rgba(14, 10, 14, 0.92);
+  border: 1px solid rgba(155, 120, 56, 0.42);
+  background: #FCF9F4;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 3px;
-  box-shadow: 0 0 18px rgba(210, 162, 76, 0.14);
 }
 
 .nav-brand__ring img {
@@ -822,26 +746,25 @@ html[lang="hi"] .section-heading {
 }
 
 .nav-brand__text {
-  font-family: var(--font-brush-en);
-  font-size: 2.05rem;
-  color: var(--gold-bright);
-  line-height: 1;
-  transform: translateY(2px);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--ink);
 }
 
 .nav-links {
   display: none;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.65rem;
 }
 
 .nav-links a {
-  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--sandstone);
+  color: var(--ink-body);
   position: relative;
   padding: 0.25rem 0;
   transition: color 0.22s ease;
@@ -855,19 +778,14 @@ html[lang="hi"] .section-heading {
   right: 0;
   bottom: -2px;
   height: 1px;
-  background: linear-gradient(90deg, var(--sindoor-bright), var(--gold));
+  background: var(--sindoor);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.28s var(--ease-royal);
+  transition: transform 0.26s var(--ease-calm);
 }
 
-.nav-links a:hover {
-  color: var(--gold-bright);
-}
-
-.nav-links a:hover::after {
-  transform: scaleX(1);
-}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { transform: scaleX(1); }
 
 .nav-actions {
   display: flex;
@@ -880,12 +798,12 @@ html[lang="hi"] .section-heading {
   display: none;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.46rem 0.95rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(210, 162, 76, 0.36);
-  background: rgba(20, 15, 20, 0.72);
-  color: var(--gold-champagne);
-  font-size: 0.64rem;
+  padding: 0.44rem 0.9rem;
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.4);
+  background: rgba(252, 249, 244, 0.9);
+  color: var(--ink-warm);
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -894,8 +812,8 @@ html[lang="hi"] .section-heading {
 }
 
 .nav-replay-btn:hover {
-  border-color: var(--gold-bright);
-  background: rgba(184, 38, 44, 0.2);
+  border-color: var(--ink);
+  background: #FFFFFF;
 }
 
 .mobile-menu-btn {
@@ -904,10 +822,10 @@ html[lang="hi"] .section-heading {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
-  border: 1px solid rgba(210, 162, 76, 0.35);
-  background: rgba(16, 12, 16, 0.8);
-  color: var(--gold-champagne);
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.4);
+  background: #FCF9F4;
+  color: var(--ink);
 }
 
 .mobile-drawer {
@@ -915,48 +833,34 @@ html[lang="hi"] .section-heading {
   flex-direction: column;
   align-items: center;
   gap: 0.9rem;
-  padding: 1.25rem 1.5rem 1.6rem;
-  background: rgba(10, 7, 11, 0.96);
-  border-top: 1px solid rgba(210, 162, 76, 0.18);
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #FAF6F0;
+  border-top: 1px solid rgba(132, 114, 94, 0.22);
 }
 
-.mobile-drawer.is-open {
-  display: flex;
-}
+.mobile-drawer.is-open { display: flex; }
 
 .mobile-drawer a,
 .mobile-drawer button {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ivory-soft);
+  color: var(--ink-warm);
   background: transparent;
   border: none;
   padding: 0.35rem 0.5rem;
 }
 
-.mobile-drawer button {
-  color: var(--gold);
-}
-
-@media (min-width: 900px) {
-  .nav-links {
-    display: flex;
-  }
-  .nav-replay-btn {
-    display: inline-flex;
-  }
-  .mobile-menu-btn {
-    display: none;
-  }
-  .mobile-drawer {
-    display: none !important;
-  }
+@media (min-width: 860px) {
+  .nav-links { display: flex; }
+  .nav-replay-btn { display: inline-flex; }
+  .mobile-menu-btn { display: none; }
+  .mobile-drawer { display: none !important; }
 }
 
 /* =====================================================================
-   3. FULL-PANORAMA DEOGHAR TEMPLE HERO SANCTUARY
+   3. FAITHFUL DEOGHAR MANDIR & GATHBANDHAN HERO SANCTUARY
 ===================================================================== */
 .hero {
   position: relative;
@@ -965,14 +869,15 @@ html[lang="hi"] .section-heading {
 
 .hero-stage {
   position: relative;
-  min-height: calc(100vh - 70px);
-  max-height: 940px;
+  min-height: calc(100vh - 68px);
+  max-height: 920px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.2rem 1.25rem 3.6rem;
+  padding: 1.5rem 1.25rem 3.8rem;
   overflow: hidden;
+  border-bottom: 1px solid rgba(132, 114, 94, 0.22);
 }
 
 .hero__bg-wrap {
@@ -981,337 +886,156 @@ html[lang="hi"] .section-heading {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #070508;
 }
 
 .hero__temple-bg {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(100%, 1540px);
+  top: 52%;
+  width: min(100%, 1520px);
   height: auto;
   max-height: 100%;
   object-fit: contain;
-  object-position: center;
-  opacity: 0.82;
-  mix-blend-mode: lighten;
-  filter: contrast(1.06) saturate(1.12);
+  object-position: center bottom;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
   transform: translate(-50%, calc(-50% + var(--parallax-y, 0px)));
   will-change: transform;
-}
-
-@media (max-width: 760px) {
-  .hero-stage {
-    min-height: calc(100svh - 70px);
-    padding: 2rem 1rem 4rem;
-  }
-  .hero__temple-bg {
-    width: 155%;
-    min-height: 0;
-    height: auto;
-    top: 46%;
-    opacity: 0.56;
-  }
 }
 
 .hero__vignette {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 36% 58% at 50% 50%, rgba(7, 5, 8, 0.78) 0%, rgba(7, 5, 8, 0.34) 55%, rgba(7, 5, 8, 0.14) 80%, #070508 100%),
-    linear-gradient(180deg, rgba(7, 5, 8, 0.62) 0%, rgba(7, 5, 8, 0.06) 24%, rgba(7, 5, 8, 0.1) 76%, #070508 100%);
+    radial-gradient(ellipse 30% 48% at 50% 48%, rgba(248, 244, 238, 0.88) 0%, rgba(248, 244, 238, 0.42) 60%, rgba(248, 244, 238, 0) 100%),
+    linear-gradient(180deg, rgba(248, 244, 238, 0.52) 0%, rgba(248, 244, 238, 0) 20%, rgba(248, 244, 238, 0) 78%, rgba(248, 244, 238, 0.85) 100%);
+}
+
+@media (max-width: 780px) {
+  .hero-stage {
+    min-height: calc(100svh - 68px);
+    padding: 1.8rem 1rem 4rem;
+    justify-content: flex-start;
+  }
+  .hero__temple-bg {
+    width: 118%;
+    top: auto;
+    bottom: 0;
+    transform: translate(-50%, 0);
+    opacity: 0.86;
+  }
+  .hero__vignette {
+    background:
+      linear-gradient(180deg, rgba(248, 244, 238, 0.92) 0%, rgba(248, 244, 238, 0.72) 48%, rgba(248, 244, 238, 0.08) 76%, rgba(248, 244, 238, 0.35) 100%);
+  }
 }
 
 .hero__content {
   position: relative;
   z-index: 2;
-  max-width: 620px;
+  max-width: 580px;
   width: 100%;
   margin: 0 auto;
   text-align: center;
-  padding: 0.25rem 1rem;
-}
-
-.hero__invocations {
-  margin-bottom: 0.6rem;
+  padding: 0.5rem 1rem;
 }
 
 .hero__shri {
   margin: 0;
-  font-size: 0.98rem;
-  color: var(--gold-champagne);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  font-size: 0.94rem;
+  color: var(--brass-deep);
 }
 
 .hero__shubh {
   margin: 0.1rem 0 0;
-  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
-  color: var(--ivory);
-  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.95), 0 0 36px rgba(184, 38, 44, 0.38);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  color: var(--ink);
 }
 
 .hero__logo-wrap {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0.45rem auto 0.6rem;
-}
-
-.hero__logo-halo {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(210, 162, 76, 0.22) 0%, rgba(184, 38, 44, 0.1) 42%, transparent 72%);
-  pointer-events: none;
-  animation: pulseAura 5.5s ease-in-out infinite;
-}
-
-@keyframes pulseAura {
-  0%, 100% { opacity: 0.72; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1.06); }
+  margin: 0.65rem auto 0.75rem;
 }
 
 .hero__logo {
-  position: relative;
-  z-index: 2;
-  width: clamp(150px, 20vw, 196px);
-  height: clamp(150px, 20vw, 196px);
+  width: clamp(150px, 21vw, 200px);
+  height: clamp(150px, 21vw, 200px);
   object-fit: contain;
-  filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.95));
 }
 
 .hero__lockup {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.05rem;
-  margin-top: 0.2rem;
+  gap: 0.15rem;
 }
 
 .hero-couple-name {
   margin: 0;
-  font-family: var(--font-brush-en);
-  font-size: clamp(3.1rem, 6.4vw, 4.7rem);
-  font-weight: 400;
-  line-height: 0.98;
-  word-spacing: 0.14em;
-  color: var(--gold-bright);
-  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.98), 0 0 34px rgba(210, 162, 76, 0.24);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.12;
+  color: var(--ink);
 }
 
 html[lang="hi"] .hero-couple-name {
-  font-family: var(--font-brush-hi) !important;
-  font-size: clamp(2.15rem, 4.8vw, 3.2rem);
-  line-height: 1.4 !important;
-  padding-top: 0.08em;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  line-height: 1.42 !important;
 }
 
 .hero-couple-amp {
-  font-family: var(--font-brush-en-alt);
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  color: #E36166;
-  line-height: 0.95;
-  text-shadow: 0 0 22px rgba(184, 38, 44, 0.55);
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  color: var(--sindoor);
+  line-height: 1.1;
 }
 
 html[lang="hi"] .hero-couple-amp {
-  font-family: var(--font-brush-hi) !important;
-  font-size: 1.65rem;
-  line-height: 1.25 !important;
+  font-family: var(--font-hindi) !important;
+  font-style: normal !important;
+  font-size: 1.3rem;
 }
 
 .hero__date-line {
-  margin: 0.85rem 0 0;
-  font-family: var(--font-engraved);
-  font-size: 0.74rem;
+  margin: 0.9rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold-champagne);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98);
-}
-
-/* Lower Royal Family Invitation Scroll */
-.invitation-scroll {
-  max-width: 780px;
-  margin: 1.5rem auto 3.5rem;
-  padding: 3.4rem 1.5rem 2rem;
-  text-align: center;
-  position: relative;
-}
-
-.hero__blessing {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.1rem, 2.2vw, 1.34rem);
-  color: var(--ivory-soft);
-  max-width: 600px;
-  margin: 0 auto 2.3rem;
-  line-height: 1.75;
-}
-
-/* Couple Names — Extravagant Sweeping Long Brush Typography */
-.couple-block {
-  position: relative;
-  margin: 0 auto;
-}
-
-.couple-name {
-  margin: 0;
-  font-family: var(--font-brush-en);
-  font-size: clamp(3.9rem, 9.2vw, 6.2rem);
-  font-weight: 400;
-  line-height: 1.02;
-  word-spacing: 0.16em;
-  color: var(--gold-bright);
-  text-shadow:
-    0 6px 34px rgba(0, 0, 0, 0.95),
-    0 0 42px rgba(210, 162, 76, 0.22);
-  padding: 0 0.18em;
-}
-
-html[lang="hi"] .couple-name {
-  font-family: var(--font-brush-hi) !important;
-  font-size: clamp(2.5rem, 6.2vw, 4rem);
-  line-height: 1.48 !important;
-  padding: 0.12em 0.15em 0.04em;
-}
-
-.couple-role {
-  margin: 0.45rem 0 0.1rem;
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 1.04rem;
-  color: var(--gold);
-  letter-spacing: 0.04em;
-}
-
-.couple-parents {
-  margin: 0;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.12rem, 2.2vw, 1.36rem);
-  font-weight: 600;
-  color: var(--ivory);
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
-}
-
-.couple-joiner-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  margin: 1.2rem auto;
-  max-width: 300px;
-}
-
-.couple-joiner-row::before,
-.couple-joiner-row::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--sindoor-bright), var(--gold), transparent);
-}
-
-.couple-joiner {
-  font-family: var(--font-brush-en-alt);
-  font-size: 3.1rem;
-  color: #E36166;
-  line-height: 1;
-  text-shadow: 0 0 24px rgba(184, 38, 44, 0.48);
-}
-
-html[lang="hi"] .couple-joiner {
-  font-family: var(--font-brush-hi) !important;
-  font-size: 2.1rem;
-  line-height: 1.3 !important;
-}
-
-.hero__hindi-line {
-  margin: 1.8rem auto 0;
-  max-width: 520px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
-}
-
-.hero__hindi-line.is-hidden {
-  display: none;
-}
-
-/* Floating Sacred Date Banner */
-.hero__banner {
-  margin: 2.4rem auto 0;
-  max-width: 650px;
-  padding: 1.5rem 1.75rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(16, 11, 16, 0.86) 0%, rgba(12, 8, 12, 0.92) 100%);
-  border: 1px solid rgba(210, 162, 76, 0.38);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(247, 229, 174, 0.16);
-  position: relative;
-}
-
-.hero__banner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 16%;
-  right: 16%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--sindoor-bright), var(--gold-bright), var(--sindoor-bright), transparent);
-}
-
-.hero__banner-date {
-  margin: 0;
-  font-family: var(--font-engraved);
-  font-size: clamp(0.84rem, 1.8vw, 0.98rem);
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-}
-
-.hero__banner-detail {
-  margin: 0.45rem 0 0;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.1rem, 2.2vw, 1.32rem);
-  color: var(--ivory);
-  font-weight: 600;
-}
-
-.hero__banner-venue {
-  margin: 0.4rem 0 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--sandstone);
+  color: var(--brass-deep);
 }
 
 .hero__scroll-cue {
   position: absolute;
-  bottom: 1.25rem;
+  bottom: 1.15rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  color: var(--gold);
-  opacity: 0.78;
-  font-size: 0.62rem;
+  gap: 0.25rem;
+  font-size: 0.6rem;
+  font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
+  color: var(--ink-muted);
   animation: floatGentle 3s ease-in-out infinite;
 }
 
 @keyframes floatGentle {
   0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 6px); }
+  50% { transform: translate(-50%, 5px); }
 }
 
 /* =====================================================================
-   MAIN CONTENT WRAPPER
+   MAIN PAGE SHELL & SECTION SPACING
 ===================================================================== */
 .page-shell {
   position: relative;
@@ -1322,199 +1046,146 @@ html[lang="hi"] .couple-joiner {
 }
 
 .section {
-  position: relative;
-  padding: 5.5rem 0;
+  padding: 4.5rem 0;
 }
 
 @media (max-width: 640px) {
   .section {
-    padding: 4rem 0;
+    padding: 3.4rem 0;
   }
 }
 
-/* =====================================================================
-   4. DEOGHAR ROOTS — BABA BAIDYANATH & MAA PARVATI HOMAGE
-===================================================================== */
-.heritage-band {
-  position: relative;
-  border-radius: 30px;
-  overflow: hidden;
-  border: 1px solid rgba(210, 162, 76, 0.3);
-  background: #09060A;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78);
-}
-
-.heritage-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-}
-
-@media (min-width: 900px) {
-  .heritage-grid {
-    grid-template-columns: 1.08fr 0.92fr;
-  }
-}
-
-.heritage-art {
-  position: relative;
-  min-height: 310px;
-  background: #080508;
-  overflow: hidden;
-}
-
-@media (min-width: 900px) {
-  .heritage-art {
-    min-height: 460px;
-  }
-}
-
-.heritage-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  mix-blend-mode: lighten;
-  opacity: 0.96;
-}
-
-.heritage-art__fade {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 88% 82% at 50% 50%, transparent 48%, #09060A 100%),
-    linear-gradient(180deg, transparent 58%, #09060A 100%);
-}
-
-@media (min-width: 900px) {
-  .heritage-art__fade {
-    background:
-      radial-gradient(ellipse 86% 80% at 48% 50%, transparent 45%, #09060A 98%),
-      linear-gradient(90deg, transparent 58%, #09060A 100%);
-  }
-}
-
-.heritage-body {
-  padding: 2.2rem 1.8rem 2.6rem;
+/* Engraved Formal Family Invitation Slab */
+.invitation-slab {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 3.6rem 2rem;
   text-align: center;
-}
-
-@media (min-width: 900px) {
-  .heritage-body {
-    padding: 3rem 3.2rem 3rem 2rem;
-    text-align: left;
-  }
-  .heritage-body .brush-divider {
-    margin-left: 0;
-  }
-}
-
-.heritage-shloka {
-  margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
-  border-left: 2px solid var(--sindoor-bright);
-  background: linear-gradient(90deg, rgba(184, 38, 44, 0.12), transparent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  text-align: left;
-}
-
-.heritage-shloka__sa {
-  margin: 0;
-  font-family: "Amita", "Tiro Devanagari Hindi", serif;
-  font-size: 1.06rem;
-  color: var(--gold-bright);
-  line-height: 1.75;
-}
-
-.heritage-shloka__tr {
-  margin: 0.4rem 0 0;
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: 0.96rem;
-  color: var(--sandstone);
-  line-height: 1.5;
-}
-
-.heritage-copy {
-  font-family: var(--font-editorial);
-  font-size: 1.12rem;
-  color: var(--ivory-soft);
-  line-height: 1.75;
-  margin: 1rem 0 0;
-}
-
-.heritage-pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin-top: 1.65rem;
-}
-
-.heritage-pillar {
-  padding: 0.85rem 0.65rem;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 245, 224, 0.03);
-  border: 1px solid rgba(210, 162, 76, 0.22);
-  text-align: center;
-}
-
-.heritage-pillar__title {
-  margin: 0;
-  font-family: "Amita", serif;
-  font-size: 0.98rem;
-  color: var(--gold-champagne);
-  line-height: 1.4;
-}
-
-.heritage-pillar__sub {
-  margin: 0.15rem 0 0;
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sandstone);
-}
-
-/* =====================================================================
-   5. COUNTDOWN & CHANDRAKANTA MANDALA SANCTUARY
-===================================================================== */
-.countdown-sanctuary {
-  position: relative;
-  border-radius: 30px;
-  overflow: hidden;
-  padding: 4rem 1.5rem;
-  text-align: center;
-  background-color: #09070B;
-  border: 1px solid rgba(210, 162, 76, 0.32);
-  box-shadow: 0 30px 76px rgba(0, 0, 0, 0.72);
 }
 
 @media (min-width: 640px) {
-  .countdown-sanctuary {
-    padding: 4.8rem 3rem;
+  .invitation-slab {
+    padding: 4.5rem 3.5rem;
   }
 }
 
-.countdown-sanctuary__bg {
-  position: absolute;
-  inset: 0;
-  background-image: url("assets/chandrakanta-mandala.jpg");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.42;
-  pointer-events: none;
+.hero__blessing {
+  margin: 0 auto 2.2rem;
+  max-width: 600px;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  color: var(--ink-warm);
+  line-height: 1.75;
 }
 
-.countdown-sanctuary__veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(9, 7, 11, 0.48) 0%, rgba(9, 7, 11, 0.88) 100%);
-  pointer-events: none;
+.couple-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
-.countdown-sanctuary__inner {
-  position: relative;
-  z-index: 2;
+html[lang="hi"] .couple-name {
+  font-size: clamp(1.9rem, 4vw, 2.65rem);
+  line-height: 1.48 !important;
+}
+
+.couple-role {
+  margin: 0.45rem 0 0.12rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: var(--brass-deep);
+}
+
+.couple-parents {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--ink-warm);
+}
+
+.couple-joiner-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1.4rem auto;
+  max-width: 280px;
+}
+
+.couple-joiner-row::before,
+.couple-joiner-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(132, 114, 94, 0.48), transparent);
+}
+
+.couple-joiner {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.65rem;
+  color: var(--sindoor);
+}
+
+.hero__hindi-line {
+  margin: 1.8rem auto 0;
+  max-width: 520px;
+}
+
+.hero__hindi-line.is-hidden { display: none; }
+
+.hero__banner {
+  margin: 2.6rem auto 0;
+  max-width: 640px;
+  padding: 1.6rem 1.8rem;
+  border-radius: 4px;
+}
+
+.hero__banner-date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 1.8vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero__banner-detail {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+  color: var(--ink-warm);
+  font-weight: 600;
+}
+
+.hero__banner-venue {
+  margin: 0.42rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* =====================================================================
+   4. LIVE 3-STAGE COUNTDOWN (DEBOSSED MARBLE PLAQUES)
+===================================================================== */
+.countdown-slab {
+  padding: 3.8rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .countdown-slab {
+    padding: 4.5rem 3rem;
+  }
 }
 
 .countdown-grid {
@@ -1522,50 +1193,40 @@ html[lang="hi"] .couple-joiner {
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
   max-width: 720px;
-  margin: 2.5rem auto 0;
+  margin: 2.4rem auto 0;
 }
 
 @media (min-width: 640px) {
-  .countdown-grid {
-    gap: 1.4rem;
-  }
+  .countdown-grid { gap: 1.35rem; }
 }
 
 .cd-tile {
-  position: relative;
-  border-radius: 90px 90px 14px 14px;
-  padding: 1.85rem 0.65rem 1.35rem;
-  background: linear-gradient(180deg, rgba(24, 17, 22, 0.88) 0%, rgba(11, 8, 12, 0.94) 100%);
-  border: 1px solid rgba(210, 162, 76, 0.42);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(247, 229, 174, 0.2);
+  border-radius: 4px;
+  padding: 1.6rem 0.65rem 1.3rem;
 }
 
 .cd-num {
-  font-family: var(--font-engraved);
-  font-size: clamp(1.65rem, 4.4vw, 3.1rem);
-  font-weight: 600;
-  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.2vw, 2.9rem);
+  font-weight: 500;
+  color: var(--ink);
   line-height: 1.05;
-  text-shadow: 0 0 22px rgba(210, 162, 76, 0.28);
 }
 
 .cd-label {
   margin-top: 0.45rem;
-  font-size: clamp(0.58rem, 1.3vw, 0.68rem);
+  font-size: clamp(0.58rem, 1.3vw, 0.66rem);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--sandstone);
+  color: var(--brass-deep);
 }
 
 .status-banner {
-  max-width: 640px;
+  max-width: 620px;
   margin: 2.2rem auto 0;
-  padding: 2.4rem 1.8rem;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(34, 14, 17, 0.92) 0%, rgba(12, 8, 12, 0.95) 100%);
-  border: 1px solid rgba(247, 229, 174, 0.55);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 40px rgba(184, 38, 44, 0.16);
+  padding: 2.2rem 1.6rem;
+  border-radius: 4px;
 }
 
 .status-banner.is-hidden,
@@ -1574,21 +1235,22 @@ html[lang="hi"] .couple-joiner {
 }
 
 .status-banner__title {
-  margin: 0.4rem 0 0.6rem;
-  font-size: clamp(2.6rem, 5.5vw, 3.8rem);
-  color: var(--gold-bright);
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+  color: var(--ink);
 }
 
 .countdown-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
   margin-top: 2.4rem;
 }
 
 /* =====================================================================
-   6. WEDDING FESTIVITIES — 5 SHIKHARA-ARCH DARK SANCTUM CARDS
+   5. WEDDING FESTIVITIES — ENGRAVED MARBLE ARCH CARDS
 ===================================================================== */
 .events-grid {
   display: grid;
@@ -1605,66 +1267,65 @@ html[lang="hi"] .couple-joiner {
 
 .event-card {
   position: relative;
-  border-radius: 130px 130px 20px 20px;
-  padding: 3.1rem 2rem 2.2rem;
-  background: linear-gradient(180deg, rgba(22, 16, 22, 0.9) 0%, rgba(11, 8, 12, 0.96) 100%);
-  border: 1px solid rgba(210, 162, 76, 0.34);
+  border-radius: 120px 120px 6px 6px;
+  padding: 3.1rem 2rem 2.3rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(247, 229, 174, 0.16);
-  transition: transform 0.35s var(--ease-royal), border-color 0.35s ease, box-shadow 0.35s ease;
-  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(252, 249, 244, 0.92) 0%, rgba(243, 237, 228, 0.88) 100%),
+    url("assets/makrana-marble.jpg");
+  background-size: cover;
+  border: 1px solid rgba(154, 136, 114, 0.42);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 18px 42px rgba(72, 58, 44, 0.08);
+  transition: transform 0.3s var(--ease-calm), box-shadow 0.3s ease;
 }
 
 .event-card::before {
   content: "";
   position: absolute;
-  inset: 8px;
-  border-radius: 122px 122px 14px 14px;
-  border: 1px solid rgba(210, 162, 76, 0.14);
+  inset: 9px;
+  border-radius: 112px 112px 3px 3px;
+  border: 1px solid rgba(132, 114, 94, 0.3);
+  box-shadow: inset 1px 1px 0 rgba(112, 96, 78, 0.14), inset -1px -1px 0 #fff;
   pointer-events: none;
 }
 
 .event-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(247, 229, 174, 0.58);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78), 0 0 38px rgba(210, 162, 76, 0.12);
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 #fff, 0 24px 52px rgba(72, 58, 44, 0.12);
 }
 
 .event-card--featured {
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(184, 38, 44, 0.24) 0%, transparent 68%),
-    linear-gradient(180deg, rgba(28, 16, 19, 0.95) 0%, rgba(11, 8, 12, 0.98) 100%);
-  border-color: rgba(247, 229, 174, 0.52);
   max-width: 720px;
   width: 100%;
   margin: 0 auto;
+  border-color: rgba(155, 120, 56, 0.56);
 }
 
 @media (min-width: 720px) {
   .event-card--featured {
     grid-column: 1 / -1;
-    border-radius: 170px 170px 24px 24px;
-    padding: 3.6rem 3.2rem 2.7rem;
+    border-radius: 160px 160px 6px 6px;
+    padding: 3.6rem 3.2rem 2.8rem;
   }
   .event-card--featured::before {
-    border-radius: 162px 162px 18px 18px;
+    border-radius: 151px 151px 3px 3px;
   }
 }
 
 .event-icon {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 1px solid rgba(210, 162, 76, 0.52);
-  background: radial-gradient(circle, rgba(210, 162, 76, 0.16) 0%, rgba(10, 7, 11, 0.95) 75%);
+  margin-bottom: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 0 24px rgba(210, 162, 76, 0.14);
+  padding: 6px;
 }
 
 .event-icon svg {
@@ -1672,43 +1333,46 @@ html[lang="hi"] .couple-joiner {
   height: 34px;
 }
 
+.event-icon img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
 .event-title-hi {
   margin: 0;
-  font-family: "Amita", serif;
-  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
-  font-weight: 700;
-  color: var(--gold-bright);
-  line-height: 1.4;
+  font-family: var(--font-hindi);
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.42;
 }
 
 .event-badge {
-  margin-top: 0.35rem;
-  font-family: var(--font-engraved);
+  margin-top: 0.3rem;
+  font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--sandstone);
-  padding: 0.3rem 0.95rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(210, 162, 76, 0.28);
-  background: rgba(255, 244, 218, 0.04);
+  color: var(--brass-deep);
 }
 
 .event-rule {
   width: 56px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  margin: 1.05rem auto;
+  background: linear-gradient(90deg, transparent, rgba(132, 114, 94, 0.55), transparent);
+  margin: 1rem auto;
 }
 
 .event-date {
   margin: 0;
-  font-family: var(--font-engraved);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #E36166;
+  color: var(--sindoor);
 }
 
 .event-time {
@@ -1716,7 +1380,7 @@ html[lang="hi"] .couple-joiner {
   font-family: var(--font-editorial);
   font-size: 1.55rem;
   font-weight: 600;
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 .event-venue {
@@ -1724,77 +1388,73 @@ html[lang="hi"] .couple-joiner {
   font-family: var(--font-editorial);
   font-style: italic;
   font-size: 1.04rem;
-  color: var(--sandstone);
+  color: var(--ink-muted);
 }
 
 .event-schedule-lines {
   margin-top: 0.7rem;
   font-family: var(--font-editorial);
   font-size: 1.24rem;
-  color: var(--ivory-soft);
+  color: var(--ink-warm);
   line-height: 1.75;
 }
 
 .event-schedule-lines strong {
-  color: var(--gold-bright);
+  color: var(--ink);
   font-weight: 600;
 }
 
 .event-dress {
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: 1.45rem;
 }
 
 .dress-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 1.05rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(210, 162, 76, 0.32);
-  background: rgba(12, 9, 13, 0.75);
+  gap: 0.52rem;
+  padding: 0.44rem 1rem;
+  border-radius: 3px;
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--ivory-soft);
+  color: var(--ink-warm);
 }
 
 .dress-swatch {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  border: 1px solid rgba(247, 229, 174, 0.55);
+  border: 1px solid rgba(43, 36, 30, 0.28);
   flex-shrink: 0;
 }
 
 /* =====================================================================
-   7. VENUE & HERITAGE DARK-GOLD MAP
+   6. VENUE & ENGRAVED LIGHT-MARBLE MAP
 ===================================================================== */
-.venue-card {
-  border-radius: 28px;
+.venue-slab {
   overflow: hidden;
-  border: 1px solid rgba(210, 162, 76, 0.34);
-  background: linear-gradient(180deg, #120D13 0%, #0A070B 100%);
-  box-shadow: 0 30px 76px rgba(0, 0, 0, 0.74);
   display: grid;
   grid-template-columns: 1fr;
 }
 
 @media (min-width: 860px) {
-  .venue-card {
-    grid-template-columns: 1.04fr 0.96fr;
+  .venue-slab {
+    grid-template-columns: 1.02fr 0.98fr;
   }
 }
 
 .venue-map {
   min-height: 290px;
-  background: #0D090E;
-  border-bottom: 1px solid rgba(210, 162, 76, 0.22);
+  background: #F1ECE3;
+  border-bottom: 1px solid rgba(132, 114, 94, 0.28);
+  position: relative;
+  z-index: 2;
 }
 
 @media (min-width: 860px) {
   .venue-map {
     border-bottom: none;
-    border-right: 1px solid rgba(210, 162, 76, 0.22);
+    border-right: 1px solid rgba(132, 114, 94, 0.28);
   }
 }
 
@@ -1805,41 +1465,42 @@ html[lang="hi"] .couple-joiner {
 }
 
 .venue-info {
-  padding: 2.3rem 1.8rem 2.6rem;
+  padding: 2.5rem 2rem 2.7rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 @media (min-width: 860px) {
   .venue-info {
-    padding: 3rem 3rem;
+    padding: 3rem 3.2rem;
     text-align: left;
   }
 }
 
 .venue-title {
   margin: 0.45rem 0 0;
-  font-family: var(--font-brush-en);
-  font-size: clamp(2.5rem, 4.8vw, 3.6rem);
-  font-weight: 400;
-  color: var(--gold-bright);
-  line-height: 1.12;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  line-height: 1.3;
 }
 
 html[lang="hi"] .venue-title {
-  font-family: var(--font-brush-hi) !important;
-  font-size: clamp(1.85rem, 3.6vw, 2.55rem);
-  line-height: 1.5 !important;
+  line-height: 1.5;
 }
 
 .venue-city {
-  margin: 0.55rem 0 0;
+  margin: 0.5rem 0 0;
   font-family: var(--font-editorial);
   font-size: 1.24rem;
   font-weight: 600;
-  color: var(--gold-champagne);
+  color: var(--brass-deep);
 }
 
 .venue-notes {
@@ -1847,13 +1508,11 @@ html[lang="hi"] .venue-title {
   display: grid;
   gap: 0.55rem;
   font-size: 0.88rem;
-  color: var(--sandstone);
-  line-height: 1.55;
+  color: var(--ink-body);
+  line-height: 1.58;
 }
 
-.venue-notes strong {
-  color: var(--ivory);
-}
+.venue-notes strong { color: var(--ink); }
 
 .venue-actions {
   margin-top: 1.8rem;
@@ -1864,102 +1523,77 @@ html[lang="hi"] .venue-title {
 }
 
 @media (min-width: 860px) {
-  .venue-actions {
-    justify-content: flex-start;
-  }
+  .venue-actions { justify-content: flex-start; }
 }
 
 /* =====================================================================
-   8. RSVP SANCTUARY & DUAL HOST CONTACTS
+   7. RSVP & DUAL HOST CONTACTS
 ===================================================================== */
-.rsvp-shell {
-  position: relative;
-  border-radius: 30px;
-  overflow: hidden;
-  border: 1px solid rgba(210, 162, 76, 0.36);
-  background: #0A070B;
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.82);
+.rsvp-slab {
+  padding: 3.8rem 1.5rem;
 }
 
-.rsvp-shell__motif {
-  position: absolute;
-  inset: 0;
-  background-image: url("assets/shiva-parvati-motif.jpg");
-  background-size: cover;
-  background-position: center;
-  opacity: 0.24;
-  pointer-events: none;
-}
-
-.rsvp-shell__veil {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 68% 85% at 50% 50%, rgba(10, 7, 11, 0.88) 0%, rgba(10, 7, 11, 0.76) 65%, rgba(10, 7, 11, 0.94) 100%);
-  pointer-events: none;
+@media (min-width: 640px) {
+  .rsvp-slab {
+    padding: 4.5rem 3rem;
+  }
 }
 
 .rsvp-inner {
   position: relative;
   z-index: 2;
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 3.4rem 1.4rem;
-}
-
-@media (min-width: 640px) {
-  .rsvp-inner {
-    padding: 4.4rem 2.8rem;
-  }
 }
 
 .rsvp-form {
   margin-top: 2.3rem;
   display: grid;
-  gap: 1.4rem;
+  gap: 1.35rem;
 }
 
 .form-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.1rem;
+  gap: 1rem;
 }
 
 @media (min-width: 640px) {
-  .form-grid-2 {
-    grid-template-columns: 1fr 1fr;
-  }
+  .form-grid-2 { grid-template-columns: 1fr 1fr; }
 }
 
 .form-label {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold-champagne);
-  margin-bottom: 0.55rem;
+  color: var(--brass-deep);
+  margin-bottom: 0.5rem;
 }
 
 .form-control {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid rgba(210, 162, 76, 0.3);
-  background: rgba(10, 8, 12, 0.82);
-  color: var(--ivory);
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.38);
+  background: #FCF9F4;
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.92rem;
-  padding: 0.88rem 1.05rem;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  padding: 0.85rem 1rem;
+  box-shadow: inset 1px 1px 4px rgba(112, 96, 78, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control::placeholder {
-  color: rgba(196, 178, 153, 0.48);
+  color: rgba(124, 112, 100, 0.65);
 }
 
 .form-control:focus {
   outline: none;
-  border-color: var(--gold-bright);
-  box-shadow: 0 0 0 3px rgba(210, 162, 76, 0.14);
+  border-color: var(--ink);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(155, 120, 56, 0.16);
 }
 
 textarea.form-control {
@@ -1967,7 +1601,6 @@ textarea.form-control {
   min-height: 92px;
 }
 
-/* Tactile Side Selector (लड़कीवाले / लड़केवाले) */
 .side-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1980,42 +1613,42 @@ textarea.form-control {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem 0.85rem;
-  border-radius: 16px;
-  border: 1px solid rgba(210, 162, 76, 0.28);
-  background: rgba(12, 9, 13, 0.78);
+  padding: 1.3rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid rgba(132, 114, 94, 0.36);
+  background: rgba(252, 249, 244, 0.85);
   cursor: pointer;
   text-align: center;
-  transition: all 0.26s var(--ease-royal);
+  transition: all 0.22s var(--ease-calm);
 }
 
 .side-card:hover {
-  border-color: rgba(247, 229, 174, 0.55);
+  border-color: var(--brass-deep);
 }
 
 .side-card.is-selected {
-  background: linear-gradient(160deg, rgba(130, 22, 27, 0.36) 0%, rgba(28, 18, 14, 0.92) 100%);
-  border-color: var(--gold-bright);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(184, 38, 44, 0.18);
+  background: #2B241E;
+  border-color: #2B241E;
+  box-shadow: 0 10px 26px rgba(43, 36, 30, 0.16);
 }
 
 .side-card__check {
   position: absolute;
   top: 10px;
   right: 10px;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--gold-bright);
-  color: #1A1008;
-  font-size: 0.72rem;
+  background: #FAF6F0;
+  color: var(--ink);
+  font-size: 0.68rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transform: scale(0.75);
-  transition: all 0.22s var(--ease-royal);
+  transition: all 0.2s var(--ease-calm);
 }
 
 .side-card.is-selected .side-card__check {
@@ -2024,102 +1657,93 @@ textarea.form-control {
 }
 
 .side-card__title {
-  margin-top: 0.35rem;
-  font-family: "Amita", serif;
-  font-size: 1.48rem;
-  font-weight: 700;
-  color: var(--ivory);
+  font-family: var(--font-hindi);
+  font-size: 1.45rem;
+  color: var(--ink);
   line-height: 1.35;
 }
 
 .side-card.is-selected .side-card__title {
-  color: var(--gold-bright);
+  color: #FAF6F0;
 }
 
 .side-card__sub {
-  margin-top: 0.1rem;
-  font-size: 0.65rem;
+  margin-top: 0.15rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--sandstone);
+  color: var(--ink-muted);
+}
+
+.side-card.is-selected .side-card__sub {
+  color: #D7C49C;
 }
 
 .option-pill {
   display: flex;
   align-items: center;
-  gap: 0.72rem;
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(210, 162, 76, 0.26);
-  background: rgba(12, 9, 13, 0.75);
-  color: var(--ivory-soft);
+  gap: 0.7rem;
+  padding: 0.82rem 1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(132, 114, 94, 0.34);
+  background: rgba(252, 249, 244, 0.85);
+  color: var(--ink-warm);
   font-size: 0.86rem;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .option-pill:hover {
-  border-color: rgba(247, 229, 174, 0.5);
-  background: rgba(22, 16, 20, 0.86);
+  border-color: var(--ink-warm);
+  background: #FFFFFF;
 }
 
 .option-pill input {
-  accent-color: var(--gold);
+  accent-color: var(--sindoor);
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 
-.option-pill--full {
-  grid-column: 1 / -1;
-}
-
-.events-checklist.is-hidden {
-  display: none;
-}
+.option-pill--full { grid-column: 1 / -1; }
+.events-checklist.is-hidden { display: none; }
 
 .rsvp-submit-wrap {
   text-align: center;
-  padding-top: 0.5rem;
+  padding-top: 0.6rem;
 }
 
-/* Confirmation Panel */
 .rsvp-confirm {
   margin-top: 2rem;
-  padding: 2rem 1.6rem;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(28, 16, 20, 0.94) 0%, rgba(12, 9, 13, 0.96) 100%);
-  border: 1px solid rgba(247, 229, 174, 0.5);
+  padding: 2rem 1.5rem;
+  border-radius: 4px;
   text-align: center;
 }
 
-.rsvp-confirm.is-hidden {
-  display: none;
-}
+.rsvp-confirm.is-hidden { display: none; }
 
 .rsvp-confirm__title {
   margin: 0.25rem 0 0.5rem;
-  font-size: 2.8rem;
-  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--ink);
 }
 
 .rsvp-confirm__summary {
   margin: 0;
   font-family: var(--font-editorial);
   font-size: 1.18rem;
-  color: var(--ivory);
+  color: var(--ink-warm);
 }
 
 .rsvp-confirm__note {
   margin: 0.75rem 0 0;
   font-size: 0.82rem;
-  color: var(--gold-champagne);
+  color: var(--brass-deep);
 }
 
-.rsvp-confirm__note.is-error {
-  color: #F28B82;
-}
+.rsvp-confirm__note.is-error { color: var(--sindoor); }
 
 .rsvp-confirm__actions {
   margin-top: 1.35rem;
@@ -2134,7 +1758,7 @@ textarea.form-control {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 3rem 0 1.8rem;
+  margin: 2.8rem 0 1.65rem;
 }
 
 .hosts-divider::before,
@@ -2142,15 +1766,15 @@ textarea.form-control {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(210, 162, 76, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(132, 114, 94, 0.42), transparent);
 }
 
 .hosts-divider span {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--brass-deep);
   white-space: nowrap;
 }
 
@@ -2161,51 +1785,45 @@ textarea.form-control {
 }
 
 @media (min-width: 640px) {
-  .hosts-grid {
-    grid-template-columns: 1fr 1fr;
-  }
+  .hosts-grid { grid-template-columns: 1fr 1fr; }
 }
 
 .host-card {
-  padding: 1.6rem 1.35rem;
-  border-radius: 18px;
-  border: 1px solid rgba(210, 162, 76, 0.28);
-  background: rgba(12, 9, 13, 0.84);
+  padding: 1.65rem 1.35rem;
+  border-radius: 4px;
   text-align: center;
 }
 
 .host-card__label {
   margin: 0;
   font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--brass-deep);
 }
 
 .host-card__name {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-brush-en);
-  font-size: 2.3rem;
-  color: var(--gold-bright);
-  line-height: 1.1;
-}
-
-html[lang="hi"] .host-card__name {
-  font-family: var(--font-brush-hi) !important;
-  font-size: 1.55rem;
-  line-height: 1.48 !important;
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  line-height: 1.35;
 }
 
 .host-card__phone {
-  margin: 0.25rem 0 0;
-  font-family: var(--font-engraved);
-  font-size: 0.9rem;
-  letter-spacing: 0.12em;
-  color: var(--ivory-soft);
+  margin: 0.3rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-body);
 }
 
 .host-card__actions {
-  margin-top: 1.1rem;
+  margin-top: 1.15rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2213,30 +1831,30 @@ html[lang="hi"] .host-card__name {
 }
 
 /* =====================================================================
-   9. FOOTER WITH DEOGHAR SEAL
+   8. FOOTER
 ===================================================================== */
 .site-footer {
   position: relative;
   z-index: 10;
-  margin-top: 4rem;
-  padding: 3.8rem 1.5rem 5.5rem;
+  margin-top: 2rem;
+  padding: 3.6rem 1.5rem 5.4rem;
   text-align: center;
-  border-top: 1px solid rgba(210, 162, 76, 0.22);
-  background: linear-gradient(180deg, rgba(10, 7, 11, 0.2) 0%, #050305 100%);
+  border-top: 1px solid rgba(132, 114, 94, 0.28);
+  background: linear-gradient(180deg, rgba(248, 244, 238, 0.3) 0%, rgba(235, 227, 215, 0.72) 100%);
 }
 
 .footer-seal {
-  width: 98px;
-  height: 98px;
-  margin: 0 auto 1.25rem;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.2rem;
   border-radius: 50%;
-  border: 1px solid rgba(210, 162, 76, 0.46);
-  background: rgba(12, 9, 13, 0.9);
+  background: #FCF9F4;
+  border: 1px solid rgba(132, 114, 94, 0.42);
   padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 32px rgba(210, 162, 76, 0.12);
+  box-shadow: inset 1px 1px 3px rgba(112, 96, 78, 0.08), 0 8px 20px rgba(72, 58, 44, 0.08);
 }
 
 .footer-seal img {
@@ -2250,27 +1868,27 @@ html[lang="hi"] .host-card__name {
   font-family: var(--font-editorial);
   font-style: italic;
   font-size: 1.32rem;
-  color: var(--ivory);
+  color: var(--ink);
 }
 
 .footer-meta {
   margin: 0.45rem 0 0;
-  font-family: var(--font-engraved);
-  font-size: 0.72rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--brass-deep);
 }
 
 .footer-roots {
   margin: 0.65rem 0 1.4rem;
-  font-family: "Amita", serif;
-  font-size: 1rem;
-  color: var(--sandstone);
+  font-family: var(--font-hindi);
+  font-size: 1.04rem;
+  color: var(--ink-body);
 }
 
 /* =====================================================================
-   FLOATING MUSIC PILL & TOAST NOTIFICATION
+   FLOATING MUSIC PILL & TOAST
 ===================================================================== */
 .music-pill {
   position: fixed;
@@ -2279,38 +1897,36 @@ html[lang="hi"] .host-card__name {
   z-index: 100;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.72rem 1.25rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(247, 229, 174, 0.58);
-  background: rgba(14, 9, 13, 0.9);
-  color: var(--gold-bright);
-  backdrop-filter: blur(12px);
-  font-size: 0.68rem;
+  gap: 0.6rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(132, 114, 94, 0.48);
+  background: rgba(252, 249, 244, 0.94);
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.78), 0 0 22px rgba(210, 162, 76, 0.16);
-  transition: transform 0.22s var(--ease-royal), border-color 0.22s ease;
+  box-shadow: 0 10px 28px rgba(72, 58, 44, 0.14);
+  transition: transform 0.22s var(--ease-calm), border-color 0.22s ease;
 }
 
 .music-pill:hover {
   transform: translateY(-2px);
-  border-color: var(--gold-bright);
+  border-color: var(--ink);
 }
 
 @media (max-width: 520px) {
   .music-pill {
     right: 0.9rem;
     bottom: 0.9rem;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
   }
-  .music-pill #shehnaiBtnLabel {
-    display: none;
-  }
+  .music-pill #shehnaiBtnLabel { display: none; }
 }
 
 .eq-bars {
@@ -2322,24 +1938,16 @@ html[lang="hi"] .host-card__name {
 
 .eq-bars span {
   width: 2.5px;
-  background: var(--gold-bright);
+  background: var(--sindoor);
   border-radius: 2px;
   height: 5px;
 }
 
-.eq-bars span:nth-child(2) {
-  height: 10px;
-}
+.eq-bars span:nth-child(2) { height: 10px; }
 
-.eq-bars.is-playing span:nth-child(1) {
-  animation: eqBar 0.65s infinite ease-in-out;
-}
-.eq-bars.is-playing span:nth-child(2) {
-  animation: eqBar 0.48s infinite ease-in-out 0.14s;
-}
-.eq-bars.is-playing span:nth-child(3) {
-  animation: eqBar 0.72s infinite ease-in-out 0.08s;
-}
+.eq-bars.is-playing span:nth-child(1) { animation: eqBar 0.65s infinite ease-in-out; }
+.eq-bars.is-playing span:nth-child(2) { animation: eqBar 0.48s infinite ease-in-out 0.14s; }
+.eq-bars.is-playing span:nth-child(3) { animation: eqBar 0.72s infinite ease-in-out 0.08s; }
 
 @keyframes eqBar {
   0%, 100% { height: 4px; }
@@ -2349,21 +1957,20 @@ html[lang="hi"] .host-card__name {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 4.9rem;
-  transform: translate(-50%, 14px);
+  bottom: 4.8rem;
+  transform: translate(-50%, 12px);
   z-index: 250;
-  padding: 0.7rem 1.35rem;
-  border-radius: var(--radius-pill);
-  background: rgba(18, 12, 16, 0.96);
-  border: 1px solid rgba(247, 229, 174, 0.55);
-  color: var(--gold-bright);
+  padding: 0.68rem 1.3rem;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #FAF6F0;
   font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-  transition: opacity 0.28s ease, transform 0.28s var(--ease-royal);
+  box-shadow: 0 12px 30px rgba(43, 36, 30, 0.25);
+  transition: opacity 0.26s ease, transform 0.26s var(--ease-calm);
 }
 
 .toast.is-visible {
@@ -2371,13 +1978,11 @@ html[lang="hi"] .host-card__name {
   transform: translate(-50%, 0);
 }
 
-/* =====================================================================
-   SCROLL REVEAL CHOREOGRAPHY
-===================================================================== */
+/* Scroll Reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.85s var(--ease-royal), transform 0.85s var(--ease-royal);
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease-calm), transform 0.8s var(--ease-calm);
 }
 
 .reveal.is-visible {
@@ -2385,7 +1990,6 @@ html[lang="hi"] .host-card__name {
   transform: translateY(0);
 }
 
-/* Screen reader helper */
 .sr-only {
   position: absolute;
   width: 1px;
