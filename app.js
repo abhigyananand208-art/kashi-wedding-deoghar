@@ -1,7 +1,7 @@
 /* =====================================================================
-   #KaShi — Deoghar Baidyanath Dham · Carved Makrana Marble Edition
-   Interactive Logic: EN/HI Switcher, 3D Marble Doors, Scroll Progress,
-   Subtle Parallax, 3-Stage Countdown, Calendar Export, Live Google Sheets RSVP
+   #KaShi — Festive Royal Carved Calacatta & Makrana Marble Edition
+   Interactive Logic: EN/HI Switcher, 3D Marble Doors, Drifting Marigold Petals,
+   Scroll Progress, 3-Stage Countdown, Calendar Export, Live Google Sheets RSVP
 ===================================================================== */
 
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbbAxSw7kr5q9UsrNNSbxAIrgynktQx2t6cAUdGSdKVdw4_byW015uRdNxRbAOpXZU/exec';
@@ -12,8 +12,7 @@ const i18n = {
   en: {
     pageTitle: 'Shipra & Karan Kumar (#KaShi) — Wedding Invitation | 19 April 2027',
     doorEyebrow: 'Baba Baidyanath Dham • Deoghar',
-    doorPeekNames: 'SHIPRA & KARAN',
-    openDoorBtn: 'Open Wedding Invitation',
+    openDoorBtn: 'Open Invitation',
     doorSubtitle: 'Shipra & Karan Kumar • Shubh Vivah',
     navInvitation: 'Invitation',
     navCountdown: 'Countdown',
@@ -31,23 +30,23 @@ const i18n = {
     groomRole: 'Beloved Son of',
     groomParents: 'Shrimati Pinky Singh & Shri Shambhu Singh',
     heroBannerDate: 'Monday, 19 April 2027',
-    heroBannerJaimala: 'Jaimala at <span class="text-brass">8:30 PM</span> • JAP‑1 Ground',
-    heroBannerVivah: 'Shubh Vivah starts from <span class="text-brass">9:00 PM</span>',
-    heroBannerVenue: 'Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP‑1',
+    heroBannerJaimala: 'Jaimala at <span class="text-sindoor">8:30\u00a0PM</span><br /><span style="font-size:0.96rem;color:var(--ink-muted);font-style:italic;">JAP\u20111\u00a0Ground</span>',
+    heroBannerVivah: 'Shubh Vivah from <span class="text-sindoor">9:00\u00a0PM</span>',
+    heroBannerVenue: 'Mandap, Garden Lawns, Khukuri Niwas, JAP\u20111',
     cdEyebrow: '19 April 2027 • #KaShi',
     cdTitle: 'Counting Down to Forever',
-    cdSubtitle: 'Jaimala at 8:30 PM (JAP‑1 Ground) • Shubh Vivah starts from 9:00 PM (Mandap, Garden Lawns, Khukuri Niwas, JAP‑1)',
+    cdSubtitle: 'Jaimala at 8:30\u00a0PM (JAP\u20111\u00a0Ground) • Shubh Vivah starts from 9:00\u00a0PM (Mandap, Garden Lawns, Khukuri Niwas, JAP\u20111)',
     cdDaysLabel: 'Days',
     cdHoursLabel: 'Hours',
     cdMinsLabel: 'Minutes',
     cdSecsLabel: 'Seconds',
     statusVivahBadge: 'Live Celebration',
     statusVivahTitle: 'Shubh Vivah Has Begun',
-    statusVivahSub: '19 April 2027 • 9:00 PM onwards • Mandap, Garden Lawns, Khukuri Niwas, JAP‑1',
+    statusVivahSub: '19 April 2027 • 9:00\u00a0PM onwards • Mandap, Garden Lawns, Khukuri Niwas, JAP\u20111',
     statusMarriedTitle: 'Happily Married',
     statusMarriedSub: 'Shipra & Karan Kumar • Forever Begins • #KaShi',
-    addGoogleCal: 'Add to Google Calendar',
-    downloadIcs: 'Download .ICS Invite',
+    addGoogleCal: 'Add to Calendar',
+    downloadIcs: 'Download .ICS',
     festEyebrow: 'Auspicious Celebrations',
     festTitle: 'Wedding Festivities',
     haldiBadge: 'Haldi Ceremony',
@@ -57,25 +56,25 @@ const i18n = {
     vivahBadge: 'Baraat, Jaimala & Wedding',
     date18: 'Sunday, 18 April 2027',
     date19: 'Monday, 19 April 2027',
-    haldiTime: '10:30 AM',
-    mandapTime: '3:00 PM',
-    mehendiTime: '6:00 PM',
-    sangeetTime: '8:30 PM onwards',
-    venueLawns: 'Garden Lawns, Khukuri Niwas, JAP‑1',
+    haldiTime: '10:30\u00a0AM',
+    mandapTime: '3:00\u00a0PM',
+    mehendiTime: '6:00\u00a0PM',
+    sangeetTime: '8:30\u00a0PM onwards',
+    venueLawns: 'Garden Lawns, Khukuri Niwas, JAP\u20111',
     haldiDress: 'Dress Code: Wear Yellow',
     mandapDress: 'Dress Code: Traditional Wear',
     mehendiDress: 'Dress Code: Wear Green',
     sangeetDress: 'Dress Code: Dark Attire',
-    vivahBaraatLine: '<strong>Baraat:</strong> 7:00 PM',
-    vivahJaimalaLine: '<strong>Jaimala:</strong> <span class="text-brass">8:30 PM</span> <span style="color:var(--ink-muted); font-style:italic; font-size:1.05rem;">— at JAP‑1 Ground</span>',
-    vivahMainLine: '<strong>Shubh Vivah:</strong> <span class="text-brass">starts from 9:00 PM</span><br /><span style="color:var(--ink-muted); font-style:italic; font-size:1.02rem;">Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP‑1</span>',
+    vivahBaraatLine: '<strong>Baraat:</strong> 7:00\u00a0PM',
+    vivahJaimalaLine: '<strong>Jaimala:</strong> <span class="text-sindoor">8:30\u00a0PM</span><br /><span style="color:var(--ink-muted); font-style:italic; font-size:0.98rem;">at JAP\u20111\u00a0Ground</span>',
+    vivahMainLine: '<strong>Shubh Vivah:</strong> <span class="text-sindoor">starts from 9:00\u00a0PM</span><br /><span style="color:var(--ink-muted); font-style:italic; font-size:0.96rem;">Mandap, Garden Lawns, Khukuri Niwas, JAP\u20111</span>',
     vivahDress: 'Dress Code: Traditional',
     venueEyebrow: 'Venue & Directions',
-    venueTitle: 'Jharkhand Armed Police - 1, Doranda',
+    venueTitle: 'Jharkhand Armed Police\u20111, Doranda',
     venueCity: 'Doranda, Ranchi, Jharkhand',
-    venueJaimalaNote: '<strong>Jaimala (19 Apr, 8:30 PM):</strong> JAP‑1 Ground',
-    venueMandapNote: '<strong>Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00 PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP‑1',
-    openMapsBtn: 'Open in Google Maps',
+    venueJaimalaNote: '<strong>Jaimala (19 Apr, 8:30\u00a0PM):</strong> JAP\u20111\u00a0Ground',
+    venueMandapNote: '<strong>Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00\u00a0PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP\u20111',
+    openMapsBtn: 'Open Google Maps',
     copyAddressBtn: 'Copy Address',
     rsvpEyebrow: 'RSVP & Warm Blessings',
     rsvpTitle: 'Kindly Respond',
@@ -103,14 +102,14 @@ const i18n = {
     rsvpSavedNote: '✓ Your RSVP has been recorded in our wedding guestbook.',
     rsvpFailedNote: '⚠ Could not save online due to a connection issue. Please tap a WhatsApp button below to send directly.',
     rsvpFailedToast: 'Could not save online — please send via WhatsApp below.',
-    waBtnAbhigyan: 'Send via WhatsApp (Abhigyan)',
-    waBtnPrashant: 'Send via WhatsApp (Prashant)',
+    waBtnAbhigyan: 'WhatsApp (Abhigyan)',
+    waBtnPrashant: 'WhatsApp (Prashant)',
     hostDivider: 'RSVP Host Contacts',
     hostLabel: 'RSVP Host',
     host1Name: 'Abhigyan Anand',
     host2Name: 'Prashant Kumar Singh',
     callBtn: 'Call',
-    copyNumBtn: 'Copy Number',
+    copyNumBtn: 'Copy',
     waRsvpBtn: 'WhatsApp RSVP',
     footerBlessing: 'With Love & Blessings — Malviya & Singh Families',
     footerMeta: 'Shipra & Karan Kumar • 19 April 2027 • Ranchi',
@@ -121,7 +120,6 @@ const i18n = {
   hi: {
     pageTitle: 'शिप्रा एवं करण कुमार (#KaShi) — शुभ विवाह निमंत्रण | 19 अप्रैल 2027',
     doorEyebrow: 'बाबा बैद्यनाथ धाम • देवघर',
-    doorPeekNames: 'शिप्रा एवं करण',
     openDoorBtn: 'विवाह निमंत्रण खोलें',
     doorSubtitle: 'शिप्रा एवं करण कुमार • शुभ विवाह',
     navInvitation: 'निमंत्रण',
@@ -139,13 +137,13 @@ const i18n = {
     groomName: 'चिरंजीवी करण कुमार',
     groomRole: 'प्रिय सुपुत्र:',
     groomParents: 'श्रीमती पिंकी सिंह एवं श्री शम्भू सिंह',
-    heroBannerDate: 'सोमवार, 19 अप्रैल 2027',
-    heroBannerJaimala: 'जयमाला <span class="text-brass">रात्रि 8:30 बजे</span> • JAP‑1 ग्राउंड',
-    heroBannerVivah: 'शुभ विवाह <span class="text-brass">रात्रि 9:00 बजे से</span> प्रारंभ',
-    heroBannerVenue: 'विवाह संस्कार: मंडप, गार्डन लॉन्स, खुखरी निवास, JAP‑1',
+    heroBannerDate: 'सोमवार, 19\u00a0अप्रैल\u00a02027',
+    heroBannerJaimala: 'जयमाला <span class="text-sindoor">रात्रि 8:30\u00a0बजे</span><br /><span style="font-size:0.95rem;color:var(--ink-muted);">JAP\u20111\u00a0ग्राउंड</span>',
+    heroBannerVivah: 'शुभ विवाह <span class="text-sindoor">रात्रि 9:00\u00a0बजे से</span>',
+    heroBannerVenue: 'मंडप, गार्डन लॉन्स, खुखरी निवास, JAP\u20111',
     cdEyebrow: '19 अप्रैल 2027 • #KaShi',
     cdTitle: 'शुभ मुहूर्त की प्रतीक्षा',
-    cdSubtitle: 'जयमाला: रात्रि 8:30 बजे (JAP‑1 ग्राउंड) • शुभ विवाह: रात्रि 9:00 बजे से (मंडप, गार्डन लॉन्स, खुखरी निवास, JAP‑1)',
+    cdSubtitle: 'जयमाला: रात्रि 8:30\u00a0बजे (JAP\u20111\u00a0ग्राउंड) • शुभ विवाह: रात्रि 9:00\u00a0बजे से (मंडप, गार्डन लॉन्स, खुखरी निवास, JAP\u20111)',
     cdDaysLabel: 'दिन',
     cdHoursLabel: 'घंटे',
     cdMinsLabel: 'मिनट',
@@ -156,7 +154,7 @@ const i18n = {
     statusMarriedTitle: 'परिणय सूत्र में बंधे',
     statusMarriedSub: 'शिप्रा एवं करण कुमार (#KaShi) — सुखद दांपत्य जीवन की अनंत मंगलकामनाएँ',
     addGoogleCal: 'Google Calendar में जोड़ें',
-    downloadIcs: '.ICS फ़ाइल डाउनलोड करें',
+    downloadIcs: '.ICS डाउनलोड करें',
     festEyebrow: '18 एवं 19 अप्रैल 2027',
     festTitle: 'मांगलिक कार्यक्रम',
     haldiBadge: 'हल्दी समारोह',
@@ -166,28 +164,28 @@ const i18n = {
     vivahBadge: 'पावन परिणयोत्सव',
     date18: 'रविवार, 18 अप्रैल 2027',
     date19: 'सोमवार, 19 अप्रैल 2027',
-    haldiTime: 'प्रातः 10:30 बजे',
-    mandapTime: 'दोपहर 3:00 बजे',
-    mehendiTime: 'सायं 6:00 बजे',
-    sangeetTime: 'रात्रि 8:30 बजे से',
-    venueLawns: 'गार्डन लॉन्स, खुखरी निवास, JAP‑1',
+    haldiTime: 'प्रातः 10:30\u00a0बजे',
+    mandapTime: 'दोपहर 3:00\u00a0बजे',
+    mehendiTime: 'सायं 6:00\u00a0बजे',
+    sangeetTime: 'रात्रि 8:30\u00a0बजे से',
+    venueLawns: 'गार्डन लॉन्स, खुखरी निवास, JAP\u20111',
     haldiDress: 'वेशभूषा: पीला परिधान',
     mandapDress: 'वेशभूषा: पारंपरिक परिधान',
     mehendiDress: 'वेशभूषा: हरा परिधान',
     sangeetDress: 'वेशभूषा: गहरे रंग का परिधान',
-    vivahBaraatLine: '<strong>बारात:</strong> सायं 7:00 बजे',
-    vivahJaimalaLine: '<strong>जयमाला:</strong> <span class="text-brass">रात्रि 8:30 बजे</span> <span style="color:var(--ink-muted); font-style:italic; font-size:1.02rem;">— JAP‑1 ग्राउंड में</span>',
-    vivahMainLine: '<strong>शुभ विवाह:</strong> <span class="text-brass">रात्रि 9:00 बजे से</span><br /><span style="color:var(--ink-muted); font-style:italic; font-size:1rem;">विवाह संस्कार: मंडप, गार्डन लॉन्स, खुखरी निवास, JAP‑1</span>',
+    vivahBaraatLine: '<strong>बारात:</strong> सायं 7:00\u00a0बजे',
+    vivahJaimalaLine: '<strong>जयमाला:</strong> <span class="text-sindoor">रात्रि 8:30\u00a0बजे</span><br /><span style="color:var(--ink-muted); font-size:0.95rem;">JAP\u20111\u00a0ग्राउंड में</span>',
+    vivahMainLine: '<strong>शुभ विवाह:</strong> <span class="text-sindoor">रात्रि 9:00\u00a0बजे से</span><br /><span style="color:var(--ink-muted); font-size:0.95rem;">मंडप, गार्डन लॉन्स, खुखरी निवास, JAP\u20111</span>',
     vivahDress: 'वेशभूषा: पारंपरिक परिधान',
     venueEyebrow: 'विवाह स्थल एवं मार्गदर्शिका',
-    venueTitle: 'झारखंड सशस्त्र पुलिस - 1, डोरंडा',
+    venueTitle: 'झारखंड सशस्त्र पुलिस\u20111, डोरंडा',
     venueCity: 'डोरंडा, रांची, झारखंड',
-    venueJaimalaNote: '<strong>जयमाला (19 अप्रैल, रात्रि 8:30 बजे):</strong> JAP‑1 ग्राउंड',
-    venueMandapNote: '<strong>मांगलिक कार्यक्रम एवं विवाह मंडप (रात्रि 9:00 बजे से):</strong> गार्डन लॉन्स, खुखरी निवास, JAP‑1',
-    openMapsBtn: 'Google Maps पर मार्ग देखें',
+    venueJaimalaNote: '<strong>जयमाला (19 अप्रैल, रात्रि 8:30\u00a0बजे):</strong> JAP\u20111\u00a0ग्राउंड',
+    venueMandapNote: '<strong>मांगलिक कार्यक्रम एवं विवाह मंडप (रात्रि 9:00\u00a0बजे से):</strong> गार्डन लॉन्स, खुखरी निवास, JAP\u20111',
+    openMapsBtn: 'Google Maps खोलें',
     copyAddressBtn: 'पता कॉपी करें',
     rsvpEyebrow: 'स्वागताकांक्षी एवं RSVP',
-    rsvpTitle: 'कृपया अपनी उपस्थिति की पुष्टि करें',
+    rsvpTitle: 'कृपया उपस्थिति की पुष्टि करें',
     rsvpSubtitle: 'आपकी स्नेहमयी उपस्थिति हमारे इस शुभ अवसर की शोभा बढ़ाएगी।',
     labelName: 'पूरा नाम *',
     placeholderName: 'अपना पूरा नाम लिखें',
@@ -212,14 +210,14 @@ const i18n = {
     rsvpSavedNote: '✓ आपकी उपस्थिति हमारे विवाह रिकॉर्ड में दर्ज कर ली गई है।',
     rsvpFailedNote: '⚠ इंटरनेट समस्या के कारण ऑनलाइन सहेजा नहीं जा सका। कृपया नीचे दिए गए WhatsApp बटन से सीधे भेजें।',
     rsvpFailedToast: 'ऑनलाइन सहेजा नहीं जा सका — कृपया WhatsApp से भेजें।',
-    waBtnAbhigyan: 'WhatsApp पर भेजें (अभिज्ञान)',
-    waBtnPrashant: 'WhatsApp पर भेजें (प्रशांत)',
+    waBtnAbhigyan: 'WhatsApp (अभिज्ञान)',
+    waBtnPrashant: 'WhatsApp (प्रशांत)',
     hostDivider: 'दर्शनाभिलाषी / संपर्क सूत्र',
     hostLabel: 'स्वागताकांक्षी',
     host1Name: 'अभिज्ञान आनंद',
     host2Name: 'प्रशांत कुमार सिंह',
     callBtn: 'कॉल करें',
-    copyNumBtn: 'नंबर कॉपी करें',
+    copyNumBtn: 'कॉपी',
     waRsvpBtn: 'WhatsApp RSVP',
     footerBlessing: 'स्नेह एवं मंगलकामनाओं सहित — मालवीय एवं सिंह परिवार',
     footerMeta: 'शिप्रा एवं करण कुमार • 19 अप्रैल 2027 • रांची',
@@ -228,6 +226,61 @@ const i18n = {
     muteMusic: 'संगीत बंद करें'
   }
 };
+
+/* ---------- Drifting Festive Marigold Petals & Gold Dust Motes ---------- */
+(function initPetals() {
+  const canvas = document.getElementById('petalCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0;
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const petals = [];
+  const count = Math.min(20, Math.max(10, Math.floor(window.innerWidth / 70)));
+  const colors = ['rgba(229,146,30,0.48)', 'rgba(244,186,48,0.42)', 'rgba(158,27,36,0.34)', 'rgba(196,139,34,0.36)'];
+  for (let i = 0; i < count; i++) {
+    petals.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      rx: Math.random() * 4.2 + 2.4,
+      ry: Math.random() * 2.2 + 1.3,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: Math.random() * 0.48 + 0.25,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.025,
+      sway: Math.random() * Math.PI * 2,
+      color: colors[i % colors.length]
+    });
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of petals) {
+      p.sway += 0.015;
+      p.x += p.vx + Math.sin(p.sway) * 0.32;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y > h + 16) { p.y = -14; p.x = Math.random() * w; }
+      if (p.x < -16) p.x = w + 14;
+      if (p.x > w + 16) p.x = -14;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
 
 /* ---------- Bilingual Switcher ---------- */
 function setLanguage(lang) {
@@ -240,14 +293,12 @@ function setLanguage(lang) {
     const key = el.getAttribute('data-i18n');
     if (dict[key] !== undefined) el.textContent = dict[key];
   });
-
   document.querySelectorAll('[data-i18n-html]').forEach((el) => {
     const key = el.getAttribute('data-i18n-html');
     if (dict[key] !== undefined) el.innerHTML = dict[key];
   });
 
-  const hindiLine = document.getElementById('hindiInviteLine');
-  if (hindiLine) hindiLine.classList.toggle('is-hidden', currentLang !== 'hi');
+  document.getElementById('hindiInviteLine')?.classList.toggle('is-hidden', currentLang !== 'hi');
 
   const nameInput = document.getElementById('guestName');
   const phoneInput = document.getElementById('guestPhone');
@@ -314,7 +365,7 @@ function fallbackCopy(text, successMsg) {
   }
 }
 
-/* ---------- Scroll Progress & Subtle Hero Parallax ---------- */
+/* ---------- Scroll Progress & Desktop Hero Parallax ---------- */
 const progressBar = document.getElementById('progressBar');
 const heroTempleBg = document.getElementById('heroTempleBg');
 let scrollTick = false;
@@ -328,8 +379,8 @@ window.addEventListener('scroll', () => {
     if (progressBar && docHeight > 0) {
       progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
     }
-    if (heroTempleBg && window.innerWidth > 780 && scrollTop < window.innerHeight * 1.2) {
-      heroTempleBg.style.setProperty('--parallax-y', `${Math.round(scrollTop * 0.1)}px`);
+    if (heroTempleBg && window.innerWidth > 760 && scrollTop < window.innerHeight * 1.2) {
+      heroTempleBg.style.setProperty('--parallax-y', `${Math.round(scrollTop * 0.08)}px`);
     }
     scrollTick = false;
   });
@@ -455,7 +506,7 @@ const calTitle = encodeURIComponent('Shipra & Karan Kumar (#KaShi) — Shubh Viv
 const calDates = '20270419T150000Z/20270419T203000Z';
 const calLoc = encodeURIComponent('Jharkhand Armed Police - 1, Doranda, Ranchi, Jharkhand');
 const calDesc = encodeURIComponent(
-  'Shubh Vivah of Shipra & Karan Kumar (#KaShi). Baraat at 7:00 PM, Jaimala at 8:30 PM at JAP‑1 Ground, and Shubh Vivah starts from 9:00 PM at the Mandap in Garden Lawns, Khukuri Niwas, JAP‑1, Doranda, Ranchi. Dress Code: Traditional. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).'
+  'Shubh Vivah of Shipra & Karan Kumar (#KaShi). Baraat at 7:00 PM, Jaimala at 8:30 PM at JAP-1 Ground, and Shubh Vivah starts from 9:00 PM at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1, Doranda, Ranchi. Dress Code: Traditional. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).'
 );
 const googleCalBtn = document.getElementById('googleCalBtn');
 if (googleCalBtn) {
@@ -466,7 +517,7 @@ document.getElementById('downloadIcsBtn')?.addEventListener('click', () => {
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//KaShi Wedding//Deoghar Marble Edition//EN',
+    'PRODID:-//KaShi Wedding//Deoghar Festive Marble Edition//EN',
     'BEGIN:VEVENT',
     'UID:kashi-wedding-20270419@invitation',
     'DTSTAMP:20261227T000000Z',
@@ -474,7 +525,7 @@ document.getElementById('downloadIcsBtn')?.addEventListener('click', () => {
     'DTEND:20270419T203000Z',
     'SUMMARY:Shipra & Karan Kumar (#KaShi) - Jaimala & Shubh Vivah',
     'LOCATION:Jharkhand Armed Police - 1, Doranda, Ranchi, Jharkhand',
-    'DESCRIPTION:Baraat at 7:00 PM, Jaimala at 8:30 PM at JAP‑1 Ground, and Shubh Vivah starts from 9:00 PM at the Mandap in Garden Lawns, Khukuri Niwas, JAP‑1. Dress Code: Traditional. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).',
+    'DESCRIPTION:Baraat at 7:00 PM, Jaimala at 8:30 PM at JAP-1 Ground, and Shubh Vivah starts from 9:00 PM at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1. Dress Code: Traditional. RSVP: Abhigyan Anand (+91 77399 28140) & Prashant Kumar Singh (+91 62006 64537).',
     'END:VEVENT',
     'END:VCALENDAR'
   ].join('\r\n');
@@ -619,7 +670,7 @@ const observer = new IntersectionObserver(
       if (entry.isIntersecting) entry.target.classList.add('is-visible');
     });
   },
-  { threshold: 0.1 }
+  { threshold: 0.08 }
 );
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
