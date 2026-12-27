@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipra &amp; Karan Kumar (#KaShi) — Deoghar Edition | 19 April 2027</title>
+  <meta name="description" content="Wedding invitation of Shipra &amp; Karan Kumar (#KaShi) — 18 &amp; 19 April 2027, Ranchi. Paying homage to our families' sacred roots in Baba Baidyanath Dham, Deoghar." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230B080C'/%3E%3Cpath d='M32 10 V54 M21 18 C20 27 25 32 32 32 M43 18 C44 27 39 32 32 32 M14 23 C14 33 21 37 32 36 M50 23 C50 33 43 37 32 36' stroke='%23F7E5AE' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23D43B41'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Long Brush Calligraphy in BOTH English & Hindi + Royal Engraved & Editorial Pairings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Gotu&family=Imperial+Script&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Pinyon+Script&family=Tillana:wght@500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gate-open">
+
+  <!-- Subtle Obsidian Paper Grain & Floating Golden Embers / Sacred Ash Canvas -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <canvas id="stardustCanvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll-Driven Crimson & Gold Gathbandhan Progress Thread -->
+  <div class="gathbandhan-progress" aria-hidden="true">
+    <div id="progressBar" class="gathbandhan-progress__bar"></div>
+  </div>
+
+  <!-- Repeating Background Wedding Music -->
+  <audio id="bgMusicAudio" src="Music.mp3" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       1. INTERACTIVE 3D DEOGHAR TEMPLE SANCTUARY GATE
+  ========================================================= -->
+  <div id="doorOverlay" class="door-overlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="door-backdrop-art" aria-hidden="true"></div>
+
+    <div id="doorStage" class="door-stage" title="Tap to enter the Wedding Sanctuary">
+      <div class="door-shell">
+        <!-- Crown Invocation -->
+        <div class="door-crown">
+          <p class="door-mantra hindi-brush">॥ श्री गणेशाय नमः • ॐ नमः शिवाय ॥</p>
+          <p class="door-submantra" data-i18n="doorEyebrow">Baba Baidyanath Dham • Deoghar</p>
+        </div>
+
+        <!-- 3D Double Obsidian Temple Doors with Brush-Outlined Deoghar Temples -->
+        <div class="door-perspective">
+          <!-- Peek Inside Hero Art -->
+          <div class="door-peek">
+            <span class="hindi-brush text-gold" style="font-size: 1.35rem;">॥ शुभ विवाह ॥</span>
+            <p class="door-peek__title font-brush" data-i18n="doorPeekNames">Shipra &amp; Karan</p>
+            <span class="door-peek__tag" data-i18n="doorPeekWelcome">Welcome</span>
+          </div>
+
+          <!-- Left Door Leaf — Brush Outline of Baba Baidyanath Temple (5-Pronged Panchshul) -->
+          <div class="door-leaf door-leaf--left">
+            <div class="door-leaf__panel">
+              <div style="text-align:center;">
+                <svg class="door-leaf__temple-svg" viewBox="0 0 120 190" fill="none" aria-label="Baba Baidyanath Temple Brush Outline">
+                  <!-- 5-Pronged Panchshul -->
+                  <path d="M60 6 V32 M44 13 C42 22 48 28 60 28 M76 13 C78 22 72 28 60 28 M34 19 C34 29 44 33 60 32 M86 19 C86 29 76 33 60 32" stroke="#F7E5AE" stroke-width="2.1" stroke-linecap="round"/>
+                  <circle cx="60" cy="34" r="3.5" fill="#B8262C" stroke="#F7E5AE" stroke-width="1"/>
+                  <!-- Kalasha & Amalaka -->
+                  <path d="M53 42 Q60 36 67 42 Q64 49 60 51 Q56 49 53 42Z" stroke="#D2A24C" stroke-width="1.6"/>
+                  <ellipse cx="60" cy="57" rx="18" ry="6" stroke="#EAD08E" stroke-width="1.7"/>
+                  <!-- Curvilinear Nagara Shikhara Brush Outline -->
+                  <path d="M42 62 C31 92 23 128 21 162 M78 62 C89 92 97 128 99 162" stroke="#D2A24C" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M49 64 C42 94 37 128 36 162 M71 64 C78 94 83 128 84 162" stroke="#EAD08E" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>
+                  <path d="M29 102 Q60 95 91 102 M25 126 Q60 119 95 126 M22 146 Q60 140 98 146" stroke="#B28231" stroke-width="1.1" stroke-opacity="0.65"/>
+                  <!-- Sanctum Doorway & Glowing Diya -->
+                  <path d="M48 162 V140 C48 131 60 126 60 126 C60 126 72 131 72 140 V162" stroke="#F7E5AE" stroke-width="1.6"/>
+                  <path d="M60 146 C62.5 150 62.5 153 60 155 C57.5 153 57.5 150 60 146Z" fill="#F7E5AE"/>
+                  <!-- Plinth -->
+                  <path d="M12 164 H108 M16 172 H104" stroke="#D2A24C" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="door-leaf__label">बाबा बैद्यनाथ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Door Leaf — Brush Outline of Maa Parvati Temple (5-Pronged Panchshul) -->
+          <div class="door-leaf door-leaf--right">
+            <div class="door-leaf__panel">
+              <div style="text-align:center;">
+                <svg class="door-leaf__temple-svg" viewBox="0 0 120 190" fill="none" aria-label="Maa Parvati Temple Brush Outline">
+                  <!-- 5-Pronged Panchshul -->
+                  <path d="M60 24 V46 M46 30 C45 38 50 43 60 43 M74 30 C75 38 70 43 60 43 M38 35 C38 44 46 47 60 46 M82 35 C82 44 74 47 60 46" stroke="#F7E5AE" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="60" cy="48" r="3.2" fill="#B8262C" stroke="#F7E5AE" stroke-width="1"/>
+                  <!-- Kalasha & Amalaka -->
+                  <path d="M54 55 Q60 50 66 55 Q63 61 60 63 Q57 61 54 55Z" stroke="#D2A24C" stroke-width="1.5"/>
+                  <ellipse cx="60" cy="68" rx="15" ry="5" stroke="#EAD08E" stroke-width="1.6"/>
+                  <!-- Slightly Smaller Graceful Nagara Shikhara -->
+                  <path d="M45 73 C36 99 29 130 27 162 M75 73 C84 99 91 130 93 162" stroke="#D2A24C" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M51 75 C45 100 41 130 40 162 M69 75 C75 100 79 130 80 162" stroke="#EAD08E" stroke-width="1.15" stroke-opacity="0.7" stroke-linecap="round"/>
+                  <path d="M35 109 Q60 103 85 109 M31 131 Q60 125 89 131 M28 149 Q60 144 92 149" stroke="#B28231" stroke-width="1.05" stroke-opacity="0.65"/>
+                  <!-- Sanctum Doorway & Glowing Diya -->
+                  <path d="M50 162 V143 C50 135 60 130 60 130 C60 130 70 135 70 143 V162" stroke="#F7E5AE" stroke-width="1.5"/>
+                  <path d="M60 147 C62.2 151 62.2 154 60 156 C57.8 154 57.8 151 60 147Z" fill="#F7E5AE"/>
+                  <!-- Plinth -->
+                  <path d="M18 164 H102 M22 172 H98" stroke="#D2A24C" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+                <div class="door-leaf__label">माँ पार्वती</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Sacred Crimson Gathbandhan Thread Linking Both Temples -->
+          <svg class="door-gathbandhan" viewBox="0 0 360 90" fill="none" aria-hidden="true">
+            <path class="gathbandhan-draw" d="M56 32 C128 84 232 86 304 42" stroke="#D43B41" stroke-width="3" stroke-linecap="round"/>
+            <path class="gathbandhan-draw" d="M56 35 C132 89 228 89 304 45" stroke="#EAD08E" stroke-width="0.9" stroke-opacity="0.82" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Centered Gold Medallion with Original #KaShi Emblem -->
+          <div class="door-medallion">
+            <img src="assets/kashi-logo-gold.png" alt="#KaShi Gold Wedding Emblem" />
+            <span class="door-medallion__date">19 • 04 • 2027</span>
+          </div>
+        </div>
+
+        <!-- Gate Footer Controls -->
+        <div class="door-footer">
+          <button id="openDoorsBtn" type="button" class="btn-primary">
+            <span data-i18n="openDoorBtn">Enter the Invitation</span>
+          </button>
+
+          <div class="lang-toggle" onclick="event.stopPropagation();">
+            <button type="button" data-lang-btn="en" class="lang-btn is-active">English</button>
+            <button type="button" data-lang-btn="hi" class="lang-btn">हिन्दी</button>
+          </div>
+
+          <p class="door-subtitle" data-i18n="doorSubtitle">Shipra &amp; Karan Kumar • Shubh Vivah</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. STICKY OBSIDIAN GLASS NAVIGATION
+  ========================================================= -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#invitation" class="nav-brand" aria-label="#KaShi Wedding Home">
+        <span class="nav-brand__ring">
+          <img src="assets/kashi-logo-gold.png" alt="#KaShi Logo" />
+        </span>
+        <span class="nav-brand__text">#KaShi</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#invitation" data-i18n="navInvitation">Invitation</a>
+        <a href="#deoghar" data-i18n="navDeoghar">Deoghar Roots</a>
+        <a href="#countdown" data-i18n="navCountdown">Countdown</a>
+        <a href="#festivities" data-i18n="navFestivities">Festivities</a>
+        <a href="#venue" data-i18n="navVenue">Venue</a>
+        <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" data-lang-btn="en" class="lang-btn is-active">EN</button>
+          <button type="button" data-lang-btn="hi" class="lang-btn">हिं</button>
+        </div>
+
+        <button id="replayDoorsNavBtn" type="button" class="nav-replay-btn">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span data-i18n="replayDoors">Replay Gate</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#invitation" data-i18n="navInvitation">Invitation</a>
+      <a href="#deoghar" data-i18n="navDeoghar">Deoghar Roots</a>
+      <a href="#countdown" data-i18n="navCountdown">Countdown</a>
+      <a href="#festivities" data-i18n="navFestivities">Festivities</a>
+      <a href="#venue" data-i18n="navVenue">Venue</a>
+      <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
+      <button id="replayDoorsMobileBtn" type="button">
+        ✦ <span data-i18n="replayDoors">Replay Gate</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. FULL-BLEED DEOGHAR BAIDYANATH DHAM HERO SANCTUARY
+  ========================================================= -->
+  <section id="invitation" class="hero">
+    <!-- Above-the-fold Panoramic Twin-Temple Frame (shows BOTH full spires & 5-prong Panchshuls) -->
+    <div class="hero-stage">
+      <div class="hero__bg-wrap" aria-hidden="true">
+        <img
+          id="heroTempleBg"
+          src="assets/deoghar-temples.jpg"
+          alt="Gold brush outline of Baba Baidyanath Dham Temple and Maa Parvati Temple in Deoghar linked by the sacred crimson Gathbandhan ribbon"
+          class="hero__temple-bg"
+        />
+        <div class="hero__vignette"></div>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__invocations">
+          <p class="hero__shri hindi-brush">॥ श्री गणेशाय नमः • हर हर महादेव ॥</p>
+          <p class="hero__shubh hindi-brush">॥ शुभ विवाह ॥</p>
+        </div>
+
+        <!-- Custom #KaShi Gold Foil Emblem -->
+        <div class="hero__logo-wrap">
+          <div class="hero__logo-halo" aria-hidden="true"></div>
+          <img
+            src="assets/kashi-logo-gold.png"
+            alt="#KaShi Wedding Emblem"
+            class="hero__logo"
+          />
+        </div>
+
+        <!-- Compact Above-the-Fold Couple Lockup in Sweeping Long Brush Typography -->
+        <div class="hero__lockup">
+          <h1 class="hero-couple-name" data-i18n="brideName">Shipra</h1>
+          <span class="hero-couple-amp" data-i18n="coupleJoiner">&amp;</span>
+          <p class="hero-couple-name" role="heading" aria-level="1" data-i18n="groomName">Karan Kumar</p>
+        </div>
+
+        <p class="hero__date-line" data-i18n="heroBannerDate">Monday, 19 April 2027</p>
+      </div>
+
+      <a href="#invitation-details" class="hero__scroll-cue" aria-label="Scroll down">
+        <span data-i18n="scrollCue">Scroll</span>
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Formal Royal Family Invitation Details Card -->
+    <div id="invitation-details" class="invitation-scroll reveal">
+      <p class="hero__blessing" data-i18n="heroBlessing">
+        With the heavenly blessings of Lord Ganesha, Baba Baidyanath, Maa Parvati, and our elders, our families joyfully request the honour of your presence at the wedding celebrations of
+      </p>
+
+      <div class="couple-block">
+        <p class="couple-name" data-i18n="brideName">Shipra</p>
+        <p class="couple-role" data-i18n="brideRole">Beloved Daughter of</p>
+        <p class="couple-parents" data-i18n="brideParents">Shrimati Seema Malviya &amp; Shri Rabindra Kumar Malviya</p>
+
+        <div class="couple-joiner-row">
+          <span class="couple-joiner" data-i18n="coupleJoiner">&amp;</span>
+        </div>
+
+        <p class="couple-name" data-i18n="groomName">Karan Kumar</p>
+        <p class="couple-role" data-i18n="groomRole">Beloved Son of</p>
+        <p class="couple-parents" data-i18n="groomParents">Shrimati Pinky Singh &amp; Shri Shambhu Singh</p>
+      </div>
+
+      <!-- Formal Hindi Invitation Line (Visible in Hindi Mode) -->
+      <div id="hindiInviteLine" class="hero__hindi-line is-hidden">
+        <p class="font-editorial" style="font-size:1.16rem; color:var(--ivory-soft); margin:0;">के पावन परिणयोत्सव में</p>
+        <p class="hindi-brush text-gold-bright" style="font-size:1.65rem; margin:0.2rem 0 0;">आप सपरिवार सादर आमंत्रित हैं।</p>
+      </div>
+
+      <!-- Floating Date & Venue Banner -->
+      <div class="hero__banner">
+        <p class="hero__banner-date" data-i18n="heroBannerDate">Monday, 19 April 2027</p>
+        <p class="hero__banner-detail" data-i18n-html="heroBannerJaimala">
+          Jaimala at <span class="text-gold-bright">8:30 PM</span> • JAP-1 Ground
+        </p>
+        <p class="hero__banner-detail" data-i18n-html="heroBannerVivah">
+          Shubh Vivah starts from <span class="text-gold-bright">9:00 PM</span>
+        </p>
+        <p class="hero__banner-venue" data-i18n="heroBannerVenue">
+          Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Shell -->
+  <main class="page-shell">
+
+    <!-- Sacred Panchshul Divider -->
+    <div class="section-spacer" aria-hidden="true">
+      <span class="section-spacer__line"></span>
+      <svg class="section-spacer__panchshul" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 V44 M15 11 C14 19 18 24 24 24 M33 11 C34 19 30 24 24 24 M9 16 C9 25 15 28 24 27 M39 16 C39 25 33 28 24 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="2.2" fill="#D43B41"/>
+      </svg>
+      <span class="section-spacer__line"></span>
+    </div>
+
+    <!-- =========================================================
+         4. DEOGHAR ROOTS — BABA BAIDYANATH & MAA PARVATI
+    ========================================================= -->
+    <section id="deoghar" class="section reveal">
+      <div class="heritage-band">
+        <div class="heritage-grid">
+          <div class="heritage-art">
+            <img
+              src="assets/shiva-parvati-union.jpg"
+              alt="Hand-painted gold and vermilion brush contour of Lord Shiva and Maa Parvati holding a lotus"
+            />
+            <div class="heritage-art__fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="heritage-body">
+            <p class="eyebrow" data-i18n="deogharEyebrow">Sacred Lineage • Deoghar</p>
+            <h2 class="section-heading" style="font-size: clamp(2.6rem, 5vw, 3.85rem);" data-i18n="deogharTitle">
+              Blessed by Baba Dham
+            </h2>
+
+            <div class="brush-divider" aria-hidden="true">
+              <svg class="brush-divider__emblem" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3 C14 7 14 10 12 12 C10 10 10 7 12 3Z" fill="#D43B41"/>
+                <path d="M12 12 C8 11 5 8 6 5 C9 6 11 9 12 12Z M12 12 C16 11 19 8 18 5 C15 6 13 9 12 12Z" fill="#D2A24C"/>
+                <path d="M5 17 Q12 13 19 17" stroke="#EAD08E" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="heritage-shloka">
+              <p class="heritage-shloka__sa">
+                पूर्वोत्तरे प्रज्वलिकानिधाने सदा वसन्तं गिरिजासमेतम्।<br />
+                सुरासुराराधितपादपद्मं श्रीवैद्यनाथं तमहं नमामि॥
+              </p>
+              <p class="heritage-shloka__tr" data-i18n="deogharShlokaMeaning">
+                “I bow to Shri Baidyanath, ever dwelling with Maa Girija (Parvati), whose lotus feet are revered by gods and seekers alike.”
+              </p>
+            </div>
+
+            <p class="heritage-copy" data-i18n="deogharCopy">
+              Rooted in the sacred town of Deoghar, where Baba Baidyanath’s Jyotirlinga stands beside Maa Parvati’s Shakti Peetha beneath the five-pronged Panchshul, our families carry forward the timeless tradition of Gathbandhan — the crimson thread binding two souls in eternal harmony, devotion, and grace.
+            </p>
+
+            <div class="heritage-pillars">
+              <div class="heritage-pillar">
+                <p class="heritage-pillar__title">पंचशूल</p>
+                <p class="heritage-pillar__sub" data-i18n="pillar1Sub">Protective Crown</p>
+              </div>
+              <div class="heritage-pillar">
+                <p class="heritage-pillar__title">गठबंधन</p>
+                <p class="heritage-pillar__sub" data-i18n="pillar2Sub">Eternal Union</p>
+              </div>
+              <div class="heritage-pillar">
+                <p class="heritage-pillar__title">हृदय पीठ</p>
+                <p class="heritage-pillar__sub" data-i18n="pillar3Sub">Shiva &amp; Shakti</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sacred Panchshul Divider -->
+    <div class="section-spacer" aria-hidden="true">
+      <span class="section-spacer__line"></span>
+      <svg class="section-spacer__panchshul" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 V44 M15 11 C14 19 18 24 24 24 M33 11 C34 19 30 24 24 24 M9 16 C9 25 15 28 24 27 M39 16 C39 25 33 28 24 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="2.2" fill="#D43B41"/>
+      </svg>
+      <span class="section-spacer__line"></span>
+    </div>
+
+    <!-- =========================================================
+         5. LIVE 3-STAGE COUNTDOWN (CHANDRAKANTA MANDALA)
+    ========================================================= -->
+    <section id="countdown" class="section reveal">
+      <div class="countdown-sanctuary">
+        <div class="countdown-sanctuary__bg" aria-hidden="true"></div>
+        <div class="countdown-sanctuary__veil" aria-hidden="true"></div>
+
+        <div class="countdown-sanctuary__inner">
+          <p class="eyebrow" data-i18n="cdEyebrow">19 April 2027 • #KaShi</p>
+          <h2 class="section-heading" data-i18n="cdTitle">Counting Down to Forever</h2>
+          <p class="section-subtitle" data-i18n="cdSubtitle">
+            Jaimala at 8:30 PM (JAP-1 Ground) • Shubh Vivah starts from 9:00 PM (Mandap, Garden Lawns, Khukuri Niwas, JAP-1)
+          </p>
+
+          <!-- Stage 1: Live Counter Tiles -->
+          <div id="countdownGrid" class="countdown-grid">
+            <div class="cd-tile">
+              <div id="cdDays" class="cd-num">000</div>
+              <div class="cd-label" data-i18n="cdDaysLabel">Days</div>
+            </div>
+            <div class="cd-tile">
+              <div id="cdHours" class="cd-num">00</div>
+              <div class="cd-label" data-i18n="cdHoursLabel">Hours</div>
+            </div>
+            <div class="cd-tile">
+              <div id="cdMins" class="cd-num">00</div>
+              <div class="cd-label" data-i18n="cdMinsLabel">Minutes</div>
+            </div>
+            <div class="cd-tile">
+              <div id="cdSecs" class="cd-num">00</div>
+              <div class="cd-label" data-i18n="cdSecsLabel">Seconds</div>
+            </div>
+          </div>
+
+          <!-- Stage 2: Shubh Vivah Has Begun -->
+          <div id="statusVivahBegun" class="status-banner is-hidden">
+            <p class="eyebrow" data-i18n="statusVivahBadge">Live Celebration</p>
+            <h3 class="status-banner__title font-brush" data-i18n="statusVivahTitle">Shubh Vivah Has Begun</h3>
+            <p class="section-subtitle" data-i18n="statusVivahSub">
+              19 April 2027 • 9:00 PM onwards • Mandap, Garden Lawns, Khukuri Niwas, JAP-1
+            </p>
+          </div>
+
+          <!-- Stage 3: Happily Married -->
+          <div id="statusHappilyMarried" class="status-banner is-hidden">
+            <p class="hindi-brush text-gold" style="margin:0; font-size:1.25rem;">॥ शुभम् भवतु ॥</p>
+            <h3 class="status-banner__title font-brush" data-i18n="statusMarriedTitle">Happily Married</h3>
+            <p class="section-subtitle" data-i18n="statusMarriedSub">
+              Shipra &amp; Karan Kumar • Forever Begins • #KaShi
+            </p>
+          </div>
+
+          <div class="countdown-actions">
+            <a id="googleCalBtn" target="_blank" rel="noopener" class="btn-primary">
+              <span data-i18n="addGoogleCal">Add to Google Calendar</span>
+            </a>
+            <button id="downloadIcsBtn" type="button" class="btn-secondary">
+              <span data-i18n="downloadIcs">Download .ICS Invite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sacred Panchshul Divider -->
+    <div class="section-spacer" aria-hidden="true">
+      <span class="section-spacer__line"></span>
+      <svg class="section-spacer__panchshul" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 V44 M15 11 C14 19 18 24 24 24 M33 11 C34 19 30 24 24 24 M9 16 C9 25 15 28 24 27 M39 16 C39 25 33 28 24 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="2.2" fill="#D43B41"/>
+      </svg>
+      <span class="section-spacer__line"></span>
+    </div>
+
+    <!-- =========================================================
+         6. WEDDING FESTIVITIES — 5 DARK SHIKHARA-ARCH CARDS
+    ========================================================= -->
+    <section id="festivities" class="section reveal">
+      <div class="section-header">
+        <p class="eyebrow" data-i18n="festEyebrow">Auspicious Celebrations</p>
+        <h2 class="section-heading" data-i18n="festTitle">Wedding Festivities</h2>
+      </div>
+
+      <div class="events-grid">
+        <!-- 1. पीत विहान — Haldi -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="19" cy="18" r="4.5" fill="#E8B93B"/>
+              <circle cx="29" cy="18" r="4.5" fill="#D2A24C"/>
+              <circle cx="24" cy="13" r="5" fill="#F7E5AE"/>
+              <path d="M10 24 H38 L33 38 H15 L10 24Z" stroke="#EAD08E" stroke-width="1.8" fill="rgba(210,162,76,0.12)"/>
+              <path d="M14 30 H34" stroke="#D2A24C" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <h3 class="event-title-hi">पीत विहान</h3>
+          <span class="event-badge" data-i18n="haldiBadge">Haldi Ceremony</span>
+          <div class="event-rule"></div>
+          <p class="event-date" data-i18n="date18">Sunday, 18 April 2027</p>
+          <p class="event-time" data-i18n="haldiTime">10:30 AM</p>
+          <p class="event-venue" data-i18n="venueLawns">Garden Lawns, Khukuri Niwas, JAP-1</p>
+          <div class="event-dress">
+            <span class="dress-chip">
+              <span class="dress-swatch" style="background:#EAB308;"></span>
+              <span data-i18n="haldiDress">Dress Code: Wear Yellow</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- 2. मंडप पूजन — Mandap Pujan -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 8 C27 13 27 17 24 20 C21 17 21 13 24 8Z" fill="#D43B41"/>
+              <path d="M16 19 C11 16 11 11 16 11 C19 13 19 17 16 19Z" fill="#9BB585"/>
+              <path d="M32 19 C37 16 37 11 32 11 C29 13 29 17 32 19Z" fill="#9BB585"/>
+              <path d="M15 23 H33 L36 33 C36 38 30 41 24 41 C18 41 12 38 12 33 Z" stroke="#EAD08E" stroke-width="1.8" fill="rgba(210,162,76,0.12)"/>
+              <path d="M15 31 H33" stroke="#F7E5AE" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <h3 class="event-title-hi">मंडप पूजन</h3>
+          <span class="event-badge" data-i18n="mandapBadge">Mandap Pujan</span>
+          <div class="event-rule"></div>
+          <p class="event-date" data-i18n="date18">Sunday, 18 April 2027</p>
+          <p class="event-time" data-i18n="mandapTime">3:00 PM</p>
+          <p class="event-venue" data-i18n="venueLawns">Garden Lawns, Khukuri Niwas, JAP-1</p>
+          <div class="event-dress">
+            <span class="dress-chip">
+              <span class="dress-swatch" style="background:linear-gradient(135deg,#D43B41,#D2A24C);"></span>
+              <span data-i18n="mandapDress">Dress Code: Traditional Wear</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- 3. हरित बेला — Mehendi -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 9 C33 9 38 19 35 29 C32 37 25 40 19 38 C13 36 11 29 16 21 C19 16 19 9 24 9Z" stroke="#9BB585" stroke-width="1.8" fill="rgba(126,166,115,0.16)"/>
+              <circle cx="25" cy="26" r="4.5" stroke="#F7E5AE" stroke-width="1.3"/>
+              <circle cx="25" cy="26" r="1.6" fill="#F7E5AE"/>
+            </svg>
+          </div>
+          <h3 class="event-title-hi">हरित बेला</h3>
+          <span class="event-badge" data-i18n="mehendiBadge">Mehendi Ceremony</span>
+          <div class="event-rule"></div>
+          <p class="event-date" data-i18n="date18">Sunday, 18 April 2027</p>
+          <p class="event-time" data-i18n="mehendiTime">6:00 PM</p>
+          <p class="event-venue" data-i18n="venueLawns">Garden Lawns, Khukuri Niwas, JAP-1</p>
+          <div class="event-dress">
+            <span class="dress-chip">
+              <span class="dress-swatch" style="background:#2E7D32;"></span>
+              <span data-i18n="mehendiDress">Dress Code: Wear Green</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- 4. रात तरंग — Sangeet Night -->
+        <article class="event-card">
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M18 33 V14 L34 10 V29" stroke="#F7E5AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="14.5" cy="34" r="3.8" fill="rgba(210,162,76,0.35)" stroke="#F7E5AE" stroke-width="1.5"/>
+              <circle cx="30.5" cy="30" r="3.8" fill="rgba(210,162,76,0.35)" stroke="#F7E5AE" stroke-width="1.5"/>
+              <path d="M18 20 L34 16" stroke="#D43B41" stroke-width="1.6"/>
+            </svg>
+          </div>
+          <h3 class="event-title-hi">रात तरंग</h3>
+          <span class="event-badge" data-i18n="sangeetBadge">Sangeet Night</span>
+          <div class="event-rule"></div>
+          <p class="event-date" data-i18n="date18">Sunday, 18 April 2027</p>
+          <p class="event-time" data-i18n="sangeetTime">8:30 PM onwards</p>
+          <p class="event-venue" data-i18n="venueLawns">Garden Lawns, Khukuri Niwas, JAP-1</p>
+          <div class="event-dress">
+            <span class="dress-chip">
+              <span class="dress-swatch" style="background:linear-gradient(135deg,#0B080C 50%,#D2A24C 100%);"></span>
+              <span data-i18n="sangeetDress">Dress Code: Dark Attire</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- 5. बारात, जयमाला एवं शुभ विवाह — Grand Featured Sanctum Card -->
+        <article class="event-card event-card--featured">
+          <div class="event-icon" style="border-color:rgba(247,229,174,0.8);" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 5 V22 M17 11 C16 17 19 21 24 21 M31 11 C32 17 29 21 24 21 M13 15 C13 21 17 24 24 23 M35 15 C35 21 31 24 24 23" stroke="#F7E5AE" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M12 31 L24 23 L36 31 M16 31 V41 M32 31 V41 M10 41 H38" stroke="#D2A24C" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M24 31 C26.5 34.5 26.5 37.5 24 40 C21.5 37.5 21.5 34.5 24 31Z" fill="#D43B41"/>
+            </svg>
+          </div>
+          <h3 class="event-title-hi">बारात, जयमाला एवं शुभ विवाह</h3>
+          <span class="event-badge" style="border-color:rgba(247,229,174,0.45); color:var(--gold-bright);" data-i18n="vivahBadge">
+            Baraat, Jaimala &amp; Wedding
+          </span>
+          <div class="event-rule" style="width:90px;"></div>
+          <p class="event-date" data-i18n="date19">Monday, 19 April 2027</p>
+
+          <div class="event-schedule-lines">
+            <p style="margin:0.35rem 0;" data-i18n-html="vivahBaraatLine">
+              <strong>Baraat:</strong> 7:00 PM
+            </p>
+            <p style="margin:0.35rem 0;" data-i18n-html="vivahJaimalaLine">
+              <strong>Jaimala:</strong> <span class="text-gold-bright">8:30 PM</span>
+              <span style="color:var(--sandstone); font-style:italic; font-size:1.05rem;"> — at JAP-1 Ground</span>
+            </p>
+            <p style="margin:0.35rem 0;" data-i18n-html="vivahMainLine">
+              <strong>Shubh Vivah:</strong> <span class="text-gold-bright">starts from 9:00 PM</span><br />
+              <span style="color:var(--sandstone); font-style:italic; font-size:1.02rem;">Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1</span>
+            </p>
+          </div>
+
+          <div class="event-dress">
+            <span class="dress-chip" style="border-color:rgba(247,229,174,0.5);">
+              <span class="dress-swatch" style="background:linear-gradient(135deg,#B8262C,#F7E5AE);"></span>
+              <span data-i18n="vivahDress">Dress Code: Traditional</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sacred Panchshul Divider -->
+    <div class="section-spacer" aria-hidden="true">
+      <span class="section-spacer__line"></span>
+      <svg class="section-spacer__panchshul" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 V44 M15 11 C14 19 18 24 24 24 M33 11 C34 19 30 24 24 24 M9 16 C9 25 15 28 24 27 M39 16 C39 25 33 28 24 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="2.2" fill="#D43B41"/>
+      </svg>
+      <span class="section-spacer__line"></span>
+    </div>
+
+    <!-- =========================================================
+         7. VENUE & DIRECTIONS — DARK OBSIDIAN & GOLD MAP
+    ========================================================= -->
+    <section id="venue" class="section reveal">
+      <div class="venue-card">
+        <div class="venue-map">
+          <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-label="Map showing JAP-1 Ground Doranda Ranchi">
+            <rect width="480" height="320" fill="#0B080D"/>
+            <path d="M0 80 H480 M0 160 H480 M0 240 H480 M120 0 V320 M240 0 V320 M360 0 V320" stroke="#D2A24C" stroke-opacity="0.1" stroke-width="1"/>
+            <ellipse cx="76" cy="222" rx="64" ry="42" fill="#181216" stroke="#D2A24C" stroke-opacity="0.18"/>
+            <ellipse cx="418" cy="110" rx="52" ry="40" fill="#181216" stroke="#D2A24C" stroke-opacity="0.18"/>
+            <path d="M0 88 Q165 118 308 68 T480 96" stroke="#D2A24C" stroke-opacity="0.32" stroke-width="8" fill="none"/>
+            <path d="M92 0 Q114 156 76 320" stroke="#EAD08E" stroke-opacity="0.22" stroke-width="5.5" fill="none"/>
+            <path d="M366 0 Q342 146 388 320" stroke="#EAD08E" stroke-opacity="0.22" stroke-width="5.5" fill="none"/>
+            <path d="M0 242 Q240 208 480 250" stroke="#D43B41" stroke-opacity="0.72" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+
+            <text x="128" y="62" fill="#C4B299" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2">DORANDA MAIN ROAD</text>
+            <text x="292" y="48" fill="#C4B299" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2">KHUKURI NIWAS</text>
+            <text x="240" y="286" text-anchor="middle" fill="#E36166" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2">→ RANCHI AIRPORT</text>
+
+            <rect x="160" y="96" width="160" height="110" rx="18" fill="rgba(184,38,44,0.12)" stroke="#D2A24C" stroke-opacity="0.65" stroke-width="1.5"/>
+            <text x="240" y="188" text-anchor="middle" fill="#F7E5AE" font-family="Cinzel, serif" font-size="12" font-weight="600" letter-spacing="2">JAP-1 GROUND</text>
+
+            <!-- Compass -->
+            <g transform="translate(432, 48)">
+              <circle cx="0" cy="0" r="18" fill="#120D13" stroke="#D2A24C" stroke-opacity="0.55" stroke-width="1"/>
+              <polygon points="0,-13 3,0 0,13 -3,0" fill="#D2A24C"/>
+              <polygon points="-13,0 0,-3 13,0 0,3" fill="#B8262C"/>
+            </g>
+
+            <!-- Pulsing Crimson Pin -->
+            <g transform="translate(240, 140)">
+              <circle cx="0" cy="0" r="26" fill="#B8262C" fill-opacity="0.28">
+                <animate attributeName="r" values="14;32;14" dur="2.4s" repeatCount="indefinite"/>
+                <animate attributeName="fill-opacity" values="0.38;0.05;0.38" dur="2.4s" repeatCount="indefinite"/>
+              </circle>
+              <path d="M0 -24 C-10 -24 -17 -16 -17 -7 C-17 5 0 18 0 18 C0 18 17 5 17 -7 C17 -16 10 -24 0 -24Z" fill="#B8262C" stroke="#F7E5AE" stroke-width="2"/>
+              <circle cx="0" cy="-8" r="5" fill="#F7E5AE"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="venue-info">
+          <p class="eyebrow" data-i18n="venueEyebrow">Venue &amp; Directions</p>
+          <h2 class="venue-title" data-i18n="venueTitle">Jharkhand Armed Police - 1, Doranda</h2>
+          <p class="venue-city" data-i18n="venueCity">Doranda, Ranchi, Jharkhand</p>
+          <div class="venue-notes">
+            <p style="margin:0;" data-i18n-html="venueJaimalaNote">
+              <strong>Jaimala (19 Apr, 8:30 PM):</strong> JAP-1 Ground
+            </p>
+            <p style="margin:0;" data-i18n-html="venueMandapNote">
+              <strong>Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00 PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP-1
+            </p>
+          </div>
+          <div class="venue-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Jharkhand+Armed+Police+-+1+Doranda+Ranchi" target="_blank" rel="noopener" class="btn-primary">
+              <span data-i18n="openMapsBtn">Open in Google Maps</span>
+            </a>
+            <button id="copyAddressBtn" type="button" class="btn-secondary">
+              <span data-i18n="copyAddressBtn">Copy Address</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sacred Panchshul Divider -->
+    <div class="section-spacer" aria-hidden="true">
+      <span class="section-spacer__line"></span>
+      <svg class="section-spacer__panchshul" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 V44 M15 11 C14 19 18 24 24 24 M33 11 C34 19 30 24 24 24 M9 16 C9 25 15 28 24 27 M39 16 C39 25 33 28 24 27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="24" cy="29" r="2.2" fill="#D43B41"/>
+      </svg>
+      <span class="section-spacer__line"></span>
+    </div>
+
+    <!-- =========================================================
+         8. RSVP SANCTUARY & HOST CONTACTS (WIRED TO GOOGLE SHEETS)
+    ========================================================= -->
+    <section id="rsvp" class="section reveal">
+      <div class="rsvp-shell">
+        <div class="rsvp-shell__motif" aria-hidden="true"></div>
+        <div class="rsvp-shell__veil" aria-hidden="true"></div>
+
+        <div class="rsvp-inner">
+          <div style="text-align:center;">
+            <p class="eyebrow" data-i18n="rsvpEyebrow">RSVP &amp; Warm Blessings</p>
+            <h2 class="section-heading" data-i18n="rsvpTitle">Kindly Respond</h2>
+            <p class="section-subtitle" data-i18n="rsvpSubtitle">
+              Kindly confirm your presence so we may welcome you with love.
+            </p>
+          </div>
+
+          <form id="rsvpForm" class="rsvp-form">
+            <div class="form-grid-2">
+              <div>
+                <label for="guestName" class="form-label" data-i18n="labelName">Full Name *</label>
+                <input id="guestName" type="text" required placeholder="Enter your full name" class="form-control" />
+              </div>
+              <div>
+                <label for="guestPhone" class="form-label" data-i18n="labelPhone">Phone Number (Optional)</label>
+                <input id="guestPhone" type="tel" placeholder="+91 98765 43210" class="form-control" />
+              </div>
+            </div>
+
+            <!-- Tactile Side Selector -->
+            <div>
+              <span class="form-label" data-i18n="labelSide">Which Side Are You Joining From?</span>
+              <div class="side-grid">
+                <label id="sideCardLadkiwale" class="side-card is-selected">
+                  <input type="radio" name="guestSide" value="लड़कीवाले" checked class="sr-only" />
+                  <span class="side-card__check">✓</span>
+                  <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 7 C27 12 27 16 24 19 C21 16 21 12 24 7Z" fill="#D43B41"/>
+                    <path d="M16 18 C11 15 11 11 16 11 C19 12 19 16 16 18Z M32 18 C37 15 37 11 32 11 C29 12 29 16 32 18Z" fill="#9BB585"/>
+                    <path d="M15 21 H33 L36 33 C36 38 30 41 24 41 C18 41 12 38 12 33 Z" stroke="#F7E5AE" stroke-width="1.6" fill="rgba(210,162,76,0.22)"/>
+                  </svg>
+                  <span class="side-card__title">लड़कीवाले</span>
+                  <span class="side-card__sub" data-i18n="sideBrideSub">Bride's Side • Shipra</span>
+                </label>
+
+                <label id="sideCardLadkewale" class="side-card">
+                  <input type="radio" name="guestSide" value="लड़केवाले" class="sr-only" />
+                  <span class="side-card__check">✓</span>
+                  <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M11 30 C11 19 17 13 24 13 C31 13 37 19 37 30 Z" stroke="#F7E5AE" stroke-width="1.6" fill="rgba(184,38,44,0.28)"/>
+                    <path d="M13 27 Q24 21 35 27" stroke="#EAD08E" stroke-width="1.3" fill="none"/>
+                    <path d="M24 13 L28 6 L31 14" stroke="#F7E5AE" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                    <rect x="9" y="29" width="30" height="5" rx="2.5" stroke="#F7E5AE" stroke-width="1.2" fill="rgba(210,162,76,0.35)"/>
+                  </svg>
+                  <span class="side-card__title">लड़केवाले</span>
+                  <span class="side-card__sub" data-i18n="sideGroomSub">Groom's Side • Karan</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Attendance -->
+            <div>
+              <span class="form-label" data-i18n="labelAttend">Will You Attend?</span>
+              <div class="form-grid-2">
+                <label class="option-pill">
+                  <input type="radio" name="attendance" value="Joyfully Accepts" checked />
+                  <span data-i18n="attendYes">Joyfully Accepts</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="attendance" value="Regretfully Declines" />
+                  <span data-i18n="attendNo">Regretfully Declines</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Festivities Checkboxes (Canonical Google Sheets Values Preserved) -->
+            <div id="eventsSection" class="events-checklist">
+              <span class="form-label" data-i18n="labelEvents">Festivities Attending</span>
+              <div class="form-grid-2">
+                <label class="option-pill">
+                  <input type="checkbox" name="events" value="पीत विहान — Haldi (18 Apr, 10:30 AM)" checked />
+                  <span data-i18n="chkHaldi">पीत विहान — Haldi (18 Apr, 10:30 AM)</span>
+                </label>
+                <label class="option-pill">
+                  <input type="checkbox" name="events" value="Mandap Pujan (18 Apr, 3:00 PM)" checked />
+                  <span data-i18n="chkMandap">मंडप पूजन — Mandap Pujan (18 Apr, 3:00 PM)</span>
+                </label>
+                <label class="option-pill">
+                  <input type="checkbox" name="events" value="हरित बेला — Mehendi (18 Apr, 6:00 PM)" checked />
+                  <span data-i18n="chkMehendi">हरित बेला — Mehendi (18 Apr, 6:00 PM)</span>
+                </label>
+                <label class="option-pill">
+                  <input type="checkbox" name="events" value="रात तरंग — Sangeet (18 Apr, 8:30 PM)" checked />
+                  <span data-i18n="chkSangeet">रात तरंग — Sangeet (18 Apr, 8:30 PM)</span>
+                </label>
+                <label class="option-pill option-pill--full">
+                  <input type="checkbox" name="events" value="Baraat, Jaimala & Shubh Vivah (19 Apr, 7:00 PM onwards)" checked />
+                  <span data-i18n="chkVivah">शुभ विवाह — Baraat, Jaimala &amp; Wedding (19 Apr, 7:00 PM onwards)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Blessings Message -->
+            <div>
+              <label for="guestMessage" class="form-label" data-i18n="labelMessage">Blessings / Message for the Couple (Optional)</label>
+              <textarea id="guestMessage" rows="3" placeholder="Share your warm blessings for Shipra &amp; Karan..." class="form-control"></textarea>
+            </div>
+
+            <div class="rsvp-submit-wrap">
+              <button id="rsvpSubmitBtn" type="submit" class="btn-primary">
+                <span data-i18n="submitRsvpBtn">Confirm RSVP</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Personalized Confirmation Panel -->
+          <div id="rsvpConfirmPanel" class="rsvp-confirm is-hidden">
+            <p class="hindi-brush text-gold" style="margin:0; font-size:1.3rem;">॥ धन्यवाद ॥</p>
+            <h3 id="rsvpConfirmTitle" class="rsvp-confirm__title font-brush">Thank You!</h3>
+            <p id="rsvpConfirmSummary" class="rsvp-confirm__summary"></p>
+            <p id="rsvpSavedNote" class="rsvp-confirm__note" data-i18n="rsvpSavedNote">
+              ✓ Your RSVP has been recorded in our wedding guestbook.
+            </p>
+            <div class="rsvp-confirm__actions">
+              <a id="waForwardAbhigyan" target="_blank" rel="noopener" class="btn-primary btn-sm">
+                <span data-i18n="waBtnAbhigyan">Send via WhatsApp (Abhigyan)</span>
+              </a>
+              <a id="waForwardPrashant" target="_blank" rel="noopener" class="btn-crimson btn-sm">
+                <span data-i18n="waBtnPrashant">Send via WhatsApp (Prashant)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Host Contacts Divider -->
+          <div class="hosts-divider">
+            <span data-i18n="hostDivider">RSVP Host Contacts</span>
+          </div>
+
+          <div class="hosts-grid">
+            <div class="host-card">
+              <p class="host-card__label" data-i18n="hostLabel">RSVP Host</p>
+              <h3 class="host-card__name" data-i18n="host1Name">Abhigyan Anand</h3>
+              <p class="host-card__phone">+91 77399 28140</p>
+              <div class="host-card__actions">
+                <a href="tel:+917739928140" class="btn-secondary btn-sm" data-i18n="callBtn">Call</a>
+                <button type="button" data-copy="+91 77399 28140" class="btn-secondary btn-sm copy-num-btn" data-i18n="copyNumBtn">Copy Number</button>
+                <a href="https://wa.me/917739928140?text=Namaste%20Abhigyan%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-primary btn-sm" data-i18n="waRsvpBtn">WhatsApp RSVP</a>
+              </div>
+            </div>
+
+            <div class="host-card">
+              <p class="host-card__label" data-i18n="hostLabel">RSVP Host</p>
+              <h3 class="host-card__name" data-i18n="host2Name">Prashant Kumar Singh</h3>
+              <p class="host-card__phone">+91 62006 64537</p>
+              <div class="host-card__actions">
+                <a href="tel:+916200664537" class="btn-secondary btn-sm" data-i18n="callBtn">Call</a>
+                <button type="button" data-copy="+91 62006 64537" class="btn-secondary btn-sm copy-num-btn" data-i18n="copyNumBtn">Copy Number</button>
+                <a href="https://wa.me/916200664537?text=Namaste%20Prashant%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-primary btn-sm" data-i18n="waRsvpBtn">WhatsApp RSVP</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. FOOTER WITH #KaShi SEAL & DEOGHAR BLESSING
+  ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-seal">
+      <img src="assets/kashi-logo-gold.png" alt="#KaShi Gold Seal" />
+    </div>
+    <p class="footer-blessing" data-i18n="footerBlessing">With Love &amp; Blessings — Malviya &amp; Singh Families</p>
+    <p class="footer-meta" data-i18n="footerMeta">Shipra &amp; Karan Kumar • 19 April 2027 • Ranchi</p>
+    <p class="footer-roots" data-i18n="footerRoots">॥ हर हर महादेव • बाबा बैद्यनाथ की जय ॥</p>
+    <button id="replayDoorsFooterBtn" type="button" class="btn-secondary btn-sm">
+      <span data-i18n="replayDoors">Replay Gate</span>
+    </button>
+  </footer>
+
+  <!-- Floating Music Pill -->
+  <button id="shehnaiBtn" type="button" class="music-pill" aria-label="Play or mute background music">
+    <span id="eqBars" class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="shehnaiBtnLabel">Play Music</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
